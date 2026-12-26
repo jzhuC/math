@@ -13,7 +13,7 @@ Complete the items below before making the repository public.
 7. Inspect `git diff --cached` and search for local paths or private data.
 8. Create the public GitHub repository without initializing a second README,
    license, or `.gitignore` there.
-9. Push `main`, then push the annotated release tag `v0.1.0-review`.
+9. Push `main`, then push the annotated release tag for the current release.
 10. Open the GitHub release page and attach `paper/main.pdf` only if a second
     downloadable copy is useful. The tagged repository already contains it.
 
