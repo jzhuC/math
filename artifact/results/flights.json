@@ -1,0 +1,283 @@
+{
+ "sqlite": "3.37.2",
+ "input": {
+  "rows": {
+   "flights": 336776,
+   "weather": 26115
+  },
+  "distinct_weather_keys": 26115,
+  "missing": {
+   "temp": 1,
+   "humid": 1
+  }
+ },
+ "source": "https://files.pythonhosted.org/packages/a1/6a/ce6fe2de399a54e1fc4c4b60c61987854974b936bab6d0f6444bc76939db/nycflights13-0.0.3.tar.gz",
+ "sha256": "d9ef2f5cf1bebca7e30b4daf69dcd7a8fd71f25b7196f5dc489879ad7e3e8a37",
+ "periods": "12 months plus year",
+ "cases": 52,
+ "full_certificates": 416,
+ "compact_coverage_matches": 312,
+ "rounding": "all base-2 log budgets rounded up to a multiple of 1/256 bit, integer bounds floored",
+ "summary": {
+  "dest_temperature": {
+   "monthly_min_median_max": {
+    "sizes": [
+     3.2241,
+     3.8446,
+     5.0873
+    ],
+    "fd": [
+     3.2241,
+     3.8446,
+     5.0873
+    ],
+    "simple": [
+     2.348,
+     2.678,
+     2.9362
+    ],
+    "simple_fd": [
+     2.348,
+     2.678,
+     2.9362
+    ],
+    "staged": [
+     2.348,
+     2.678,
+     2.9362
+    ],
+    "joint_max": [
+     2.348,
+     2.678,
+     2.9362
+    ],
+    "joint_both": [
+     2.348,
+     2.678,
+     2.9362
+    ],
+    "all": [
+     2.348,
+     2.678,
+     2.9362
+    ]
+   },
+   "joint_beats_simple": 0,
+   "joint_beats_simple_fd": 0,
+   "joint_beats_staged": 0,
+   "joint_l2_gain": 0,
+   "annual": {
+    "query": "dest_temperature",
+    "month_or_0_for_year": 0,
+    "FX": 116904,
+    "RY": 283976,
+    "RP": 26114,
+    "full": 1868867,
+    "answers": 180350,
+    "sizes": 621801,
+    "fd": 621801,
+    "simple": 405377,
+    "simple_fd": 405377,
+    "staged": 405377,
+    "joint_max": 405377,
+    "joint_both": 405377,
+    "all": 405377
+   }
+  },
+  "dest_visibility": {
+   "monthly_min_median_max": {
+    "sizes": [
+     3.1266,
+     4.0624,
+     5.1712
+    ],
+    "fd": [
+     3.1266,
+     4.0624,
+     5.1712
+    ],
+    "simple": [
+     2.2737,
+     2.572,
+     3.5879
+    ],
+    "simple_fd": [
+     2.2737,
+     2.572,
+     3.5879
+    ],
+    "staged": [
+     2.2737,
+     2.572,
+     3.5879
+    ],
+    "joint_max": [
+     2.2737,
+     2.572,
+     3.5879
+    ],
+    "joint_both": [
+     2.2737,
+     2.572,
+     3.5879
+    ],
+    "all": [
+     2.2737,
+     2.572,
+     3.5879
+    ]
+   },
+   "joint_beats_simple": 0,
+   "joint_beats_simple_fd": 0,
+   "joint_beats_staged": 0,
+   "joint_l2_gain": 0,
+   "annual": {
+    "query": "dest_visibility",
+    "month_or_0_for_year": 0,
+    "FX": 116904,
+    "RY": 283976,
+    "RP": 26115,
+    "full": 1868972,
+    "answers": 29614,
+    "sizes": 71855,
+    "fd": 71855,
+    "simple": 53059,
+    "simple_fd": 53059,
+    "staged": 53059,
+    "joint_max": 53059,
+    "joint_both": 53059,
+    "all": 53059
+   }
+  },
+  "dest_weather_pair": {
+   "monthly_min_median_max": {
+    "sizes": [
+     11.6166,
+     14.0656,
+     16.0915
+    ],
+    "fd": [
+     2.4634,
+     2.6851,
+     2.8523
+    ],
+    "simple": [
+     3.4297,
+     3.645,
+     3.8788
+    ],
+    "simple_fd": [
+     1.6333,
+     1.7428,
+     1.8471
+    ],
+    "staged": [
+     1.6333,
+     1.7428,
+     1.8471
+    ],
+    "joint_max": [
+     1.6333,
+     1.7428,
+     1.8471
+    ],
+    "joint_both": [
+     1.1518,
+     1.2065,
+     1.2614
+    ],
+    "all": [
+     1.1518,
+     1.2065,
+     1.2614
+    ]
+   },
+   "joint_beats_simple": 12,
+   "joint_beats_simple_fd": 12,
+   "joint_beats_staged": 12,
+   "joint_l2_gain": 12,
+   "annual": {
+    "query": "dest_weather_pair",
+    "month_or_0_for_year": 0,
+    "FX": 116904,
+    "RY": 283976,
+    "RP": 26114,
+    "full": 1868867,
+    "answers": 1292549,
+    "sizes": 12902021,
+    "fd": 4549219,
+    "simple": 5980019,
+    "simple_fd": 2871006,
+    "staged": 2871006,
+    "joint_max": 2871006,
+    "joint_both": 1986606,
+    "all": 1986606
+   }
+  },
+  "temperature_humidity": {
+   "monthly_min_median_max": {
+    "sizes": [
+     97.1943,
+     165.5842,
+     262.33
+    ],
+    "fd": [
+     1.2146,
+     1.3145,
+     1.4632
+    ],
+    "simple": [
+     5.4263,
+     6.139,
+     6.7561
+    ],
+    "simple_fd": [
+     1.2146,
+     1.3145,
+     1.4632
+    ],
+    "staged": [
+     1.2146,
+     1.3145,
+     1.4632
+    ],
+    "joint_max": [
+     1.2146,
+     1.3145,
+     1.4632
+    ],
+    "joint_both": [
+     1.2146,
+     1.3145,
+     1.4632
+    ],
+    "all": [
+     1.2146,
+     1.3145,
+     1.4632
+    ]
+   },
+   "joint_beats_simple": 12,
+   "joint_beats_simple_fd": 0,
+   "joint_beats_staged": 0,
+   "joint_l2_gain": 0,
+   "annual": {
+    "query": "temperature_humidity",
+    "month_or_0_for_year": 0,
+    "FX": 116904,
+    "RY": 26114,
+    "RP": 26114,
+    "full": 116343,
+    "answers": 56051,
+    "sizes": 15219050,
+    "fd": 116982,
+    "simple": 543070,
+    "simple_fd": 116982,
+    "staged": 116982,
+    "joint_max": 116982,
+    "joint_both": 116982,
+    "all": 116982
+   }
+  }
+ }
+}

@@ -1,0 +1,59 @@
+\section{Related work and limitations}
+\paragraph{Bounds for joins.}
+AGM~\cite{agm} gives tight fractional covers for relation sizes.
+FD-aware bounds via colorings and lattices~\cite{glvv,ans} and
+the entropy characterization~\cite{gt} distinguish constructible
+solutions from polymatroid upper bounds. Earlier separation
+examples use the Zhang--Yeung inequality~\cite{zy,ddr,mr}.
+The example of Mengel and Romashchenko~\cite[Proposition 12]{mr}
+hides four variables. Their Theorem 17 concerns a topological
+output prefix. Our five-attribute example uses two hidden variables,
+and Proposition~\ref{prop:four} excludes all cuts of the stated
+four-variable form. For the positive direction, the full-objective
+decomposition of Im et al.~\cite{im} and the polynomial LP and
+proof sequences for simple degree constraints~\cite{simple}
+address different restrictions. Our determinants can have arbitrarily
+many visible members, and the packing preserves a specified projection.
+
+\paragraph{Geometry and copies.}
+Mat\'u\v{s}~\cite{matus} proved nonpolyhedrality for the general
+almost-entropic cone. Kaced and Romashchenko~\cite[Theorem 6]{kr}
+relate this phenomenon to the failure of linear extensions of
+conditional inequalities. A projection of a nonpolyhedral cone may
+be polyhedral. Here the loss of a finite description is visible in
+one varying input and a single output rate, under fixed acyclic FDs.
+The exact threshold in Theorem~\ref{thm:plateau} concerns copies
+that retain the full five-variable marginal. For comparison, the
+$n$-copy construction of~\cite[Definition 2]{cc} matches smaller
+marginals. The sampling rules affect what a given level certifies.
+
+\paragraph{Evaluation.}
+PANDA and PANDAExpress~\cite{panda,express} use Shannon bounds
+for evaluation. Lanzinger et al.~\cite[Theorems 1 and 2]{lms}
+separate graph widths and, on a five-variable core without FDs,
+separate optima for the minimum of five ranks. Our width comparison
+uses a single projected output, acyclic FDs and a forced output
+bag. The plan uses the renumbering method of~\cite{lftj} on a
+deduplicated intermediate. Instance-sensitive algorithms~\cite{tornado}
+and output-sensitive inequalities~\cite{zhao} can exploit additional
+features of the particular database. Our comparison is with a
+worst case given only the specified caps and FDs. We have no
+lower bound on the time needed for $Q_7$ beyond the input and
+output costs.
+
+\section{Conclusion}
+With one hidden attribute the optimal exponent can be obtained
+by assigning the visible increments to fixed supports. With two,
+a fixed query already needs different proofs at different budgets.
+Tightening a single cap changes the true exponent strictly
+while its right derivative at the initial point vanishes.
+The order of the deficit between the quadratic and $3/2$-power
+bounds remains open. An exact expression for that deficit is
+unnecessary for the worst-case optimal plan in Section~\ref{sec:plan}.
+
+\begin{acks}
+OpenAI Codex was used extensively to develop the constructions,
+derive and check proofs, implement the experiments and write the
+manuscript. The proof scope and verification limits are documented
+in the accompanying artifact.
+\end{acks}

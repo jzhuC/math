@@ -1,0 +1,9 @@
+{
+ "contexts": 11,
+ "increments": 11264,
+ "cmi": 19712,
+ "fds": 5632,
+ "parameter": "gamma >= 5",
+ "tests": "exact integer intercept and slope",
+ "levels": "every m >= 2"
+}

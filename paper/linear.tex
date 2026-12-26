@@ -1,0 +1,71 @@
+\subsection{Linear constructions also lose along the path}
+We next quantify a different restriction. A linear witness is a
+convenient way to prove attainability. Here the true rate exceeds
+the best linear rate at \emph{every} positive change in the budget.
+
+\begin{lemma}\label{lem:lin}
+For linear ranks satisfying~\eqref{eq:rules},
+\begin{equation}\label{eq:lin}
+ 5D\le 3a+b+2c+d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Adjoin the intersection $J$ of the subspaces of $X,Y$. Then
+$\cond{J}{X}=\cond{J}{Y}=\mi{X}{Y}{J}=0$. Such an extension
+also exists for limits of conic combinations by extending each
+summand and using compactness for bounded total rank. The two FDs
+with $H$ give
+\[
+ \cond{P}{HJ}\le\mi{X}{Y}{HJ}
+ \le\mi{X}{H}{YJ}\le I(S;H)\le e .
+\]
+Since $\cond{P}{J}\ge\cond{P}{S}=a-e$, the chain rule gives
+$\cond{H}{PJ}\le 2e$. Also $\cond{J}{K}\le\mi{X}{Y}{K}\le j$.
+Thus $D-d\le\cond{H}{PK}\le 2e+j\le2e+z$, which
+rearranges to~\eqref{eq:lin}.
+\end{proof}
+
+\begin{table}
+\caption{Binary linear components. An entry lists the rows of
+a binary linear map as integers in base two. For example, $5$
+means the XOR of bits one and three. A dash denotes a constant.
+Each component uses a fresh vector of independent bits.}
+\label{tab:linear}
+\centering
+\begin{tabular}{crrrrrr}
+\toprule
+ & $H$ & $K$ & $X$ & $Y$ & $P$ & $D$ \\\midrule
+$L_1$&1,2&4&5&6&4&3\\
+$L_2$&1,2&4,8&5&10&1,2&4\\
+$L_3$&1,2&4,8&5&5,10&2,4&4\\
+$L_4$&1,2&4,8&5,10&5&2,4&4\\
+$L_5$&---&1&1&1&---&1\\
+$L_6$&1&2,4&3&3,4&2&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:lin5}
+For $Q_5$ and $0<\delta\le1$,
+$\Lin=5-\delta/5<\alpha_5(\delta)$.
+\end{proposition}
+\begin{proof}
+The upper bound follows from~\eqref{eq:lin}. The components in
+Table~\ref{tab:linear} obey the FDs with full rank $D$ in each row.
+For $L_1,\ldots,L_5$ use weights
+\[
+ (\delta/5,\ 1-3\delta/5,\ \delta/5,\ \delta/5,\ 1).
+\]
+Adding ranks gives $(a,h(KX),h(KY),c,d)=(2,4,4,3,5-\delta)$
+and $D=5-\delta/5$. The same construction is feasible up to
+$\delta=3/2$ if we continue the budget line. By~\eqref{eq:flat}
+the true exponent is strictly above the line on $0<\delta\le1/4096$, since
+$5/64<1/5$. Interpolating one such point with the
+linear construction at $3/2$ preserves feasibility by convexity
+and gives strict improvement throughout the intervening open
+interval, including $\delta=1$.
+\end{proof}
+
+This argument uses the full neighborhood of the endpoint. A
+single nonlinear example at an unspecified budget need not give
+a nonlinear improvement at a budget fixed in advance.

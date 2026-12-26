@@ -1,0 +1,11 @@
+{
+  "template_commit": "39c95f5c6fcbe652a83be24e4eff8f2134cd3fbc",
+  "verified_files": 6,
+  "pdf_pages": 13,
+  "reference_start": 12,
+  "last_body_page_including_acknowledgments": 12,
+  "bibliography_entries": 26,
+  "embedded_fonts": 21,
+  "checks_include_build_log": true,
+  "text_sha256": "9a85e4e68081f2c74825a6a338e599c09a0cfb9c2974293e6ae9e7d2385c2041"
+}

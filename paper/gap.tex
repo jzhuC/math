@@ -1,0 +1,221 @@
+\section{Two hidden variables suffice}\label{sec:gap}
+Consider the FDs~\eqref{eq:rules} on $H,K,X,Y,P$ in that topological
+order, with output $XYP$. The query $Q_5$ has nine relations. Their
+scopes and budgets are in Table~\ref{tab:queries}. For now only the
+$Q_5$ column is needed. We vary $\delta$ between zero and one.
+
+\begin{table}
+\caption{Input scopes with log budgets in parentheses. The
+four guards implement~\eqref{eq:rules} in order. Only $H,K$ are
+hidden. Each entry stands for a distinct physical relation.}
+\label{tab:queries}
+\centering
+\begin{tabular}{lll}
+\toprule
+$Q_5$ & $Q_7$ & $Q_8$\\
+\midrule
+$H\ (2)$ & $ABH\ (5)$ & $ABH\ (5)$\\
+$KX\ (4)$ & $BKX\ (5)$ & $BKX\ (5)$\\
+$KY\ (4)$ & $BKY\ (5)$ & $BKY\ (5)$\\
+$XY\ (3)$ & $AXY\ (5)$ & $AXY\ (5)$\\
+$KP\ (5-\delta)$ & $BKP\ (6-\delta)$ & $BKP\ (6-\delta)$\\
+--- & --- & $CAP,CBXY\ (5\text{ each})$\\
+\midrule
+\multicolumn{3}{l}{Guards in all three queries, each of budget 5}\\
+\multicolumn{3}{c}{$HKXY,\ HXP,\ HYP,\ KXYP$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Put $S=XY$. For any feasible profile define
+\[
+\begin{array}{lll}
+ a=h(H),& k=h(K), & D=h(SP),\\
+ c=h(S),& d=h(KP),& b=h(KX)+h(KY).
+\end{array}
+\]
+The following slacks will also be used after conditioning:
+\begin{equation}\label{eq:slacks}
+\begin{aligned}
+ e&=a+c-D, & g&=a+k-D,\\
+ j&=b-k-D, & z&=g+j=a+b-2D.
+\end{aligned}
+\end{equation}
+Indeed $HS,HK,KS$ each determine $SP$. Thus $e\ge I(H;S)$,
+$g\ge I(H;K)$ and $j\ge\mi{X}{Y}{K}$. Write
+$\alpha_i(\delta)$ for the true exponent of $Q_i$.
+
+\subsection{A witness that survives all four-variable cuts}
+The Shannon upper bound $D\le a+c\le5$ is attained by the
+same witness $w$ for the entire interval. Encode attributes in
+the order $H,K,X,Y,P$ by bits $1,2,4,8,16$. In increasing mask
+order the values of $w$ are
+\begin{equation}\label{eq:rank}
+\begin{array}{c|rrrrrrrr}
+ 0\text{--}7&0&2&3&5&2&4&4&5\\
+ 8\text{--}15&2&4&4&5&3&5&5&5\\
+16\text{--}23&2&3&4&5&4&4&5&5\\
+24\text{--}31&4&4&5&5&5&5&5&5
+\end{array}
+\end{equation}
+The four FD differences vanish, $w(KP)=4$, and $w(XYP)=5$.
+One can verify polymatroidality using the five final one-bit
+increments, all zero, and the 80 conditional mutual informations
+for distinct singleton pairs. Table~\ref{tab:cmi} lists the latter.
+
+\begin{table}
+\caption{Elemental information values for~\eqref{eq:rank}.
+For each pair the three remaining variables in their original
+order have conditioning-mask bits $1,2,4$.}
+\label{tab:cmi}
+\centering
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Pair &0&1&2&3&4&5&6&7\\\midrule
+$HK$ &0&1&1&2&0&0&0&0\\
+$HX,HY$ &0&1&0&1&1&1&0&0\\
+$HP$ &1&1&2&1&2&1&2&0\\
+$KX,KY$ &1&2&0&1&1&1&1&1\\
+$KP$ &1&1&1&0&1&0&2&0\\
+$XY$ &1&1&0&0&1&0&1&0\\
+$XP,YP$ &0&1&0&0&0&0&1&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:four}
+Every unconditional homogeneous linear information inequality
+valid for four random variables holds on $w$ after substituting
+any four subtuples of the original variables, with optional
+common conditioning on a fifth subtuple.
+\end{proposition}
+\begin{proof}
+A four-variable polymatroid satisfying all six Ingleton inequalities
+belongs to the closed linear rank cone~\cite{csirmaz}. We use this
+as a sufficient test only. The following exhaustive loop, in which
+$+$ on masks means bitwise union, checks the required sign. Repetitions,
+overlaps and empty tuples are allowed.
+\[
+\begin{array}{l}
+\text{for } i,j,u,v\in\{0,\ldots,31\}\text{ independently:}\\
+\quad L=w(i+j)+w(i+u)+w(i+v)\\
+\qquad\quad {}+w(j+u)+w(j+v)\\
+\quad R=w(i)+w(j)+w(u+v)\\
+\qquad\quad {}+w(i+j+u)+w(i+j+v)\\
+\quad \text{check }L\ge R.
+\end{array}
+\]
+The minimum difference is zero. Union substitution preserves the
+polymatroid axioms. For common conditioning, adjoin the conditioning
+mask to all four arguments, then subtract its rank from each
+coordinate. The Ingleton coefficients sum to zero. The resulting
+profile is therefore almost entropic, proving the claim.
+\end{proof}
+
+The Zhang--Yeung inequality~\cite{zy} separates the earlier
+acyclic example~\cite{mr}. Here even all such four-variable
+cuts leave the optimum unchanged. This is a claim about subtuples
+and common conditioning. It does not quantify over newly
+introduced auxiliary variables or implications with extra premises.
+
+\begin{proposition}\label{prop:min}
+On at most four attributes, $\Sh=\Lin=\Ent$ for every choice of
+cardinality budgets, FDs and output, even allowing cyclic FDs.
+\end{proposition}
+\begin{proof}
+Pad with constants if necessary. Truncate an optimal polymatroid
+at $h(O)$ by taking the minimum with that value on each set.
+Diminishing returns shows that this is a polymatroid. The costs
+can only decrease, and the FD equalities and objective persist.
+Thus $O$ is a key. In a conic decomposition into the 41 extreme
+rays on four attributes~\cite{csirmaz}, each positive summand
+satisfies the FDs and the key equality, all of which are zero slacks.
+
+Thirty-five rays are linear. Each remaining ray, up to permutation
+and scaling, assigns two to singletons, three to pairs except for
+one pair $AB$ of rank four, and four to all larger sets. Replace it
+using independent bits $a_1,a_2,b_1,b_2$ by
+\[
+ A=(a_1,a_2),\quad B=(b_1,b_2),\quad
+ X=(a_1,b_1),\quad Y=a_2\oplus b_2 .
+\]
+No coordinate increases, while $AB$ and all triples still have full
+rank. These contain every nontrivial determinant of the old ray.
+Summing gives the desired linear replacement. The artifact also
+enumerates the two cones and checks these substitutions.
+\end{proof}
+
+\subsection{A family of copy inequalities}\label{sec:copy}
+To track what is lost in estimating $D$, we need the entire joint
+law of $H,K,P$ given $S$. We use independent conditional copies,
+as in the copy method for non-Shannon inequalities~\cite{dfz,cc}.
+The number of copies will depend on the change in budget.
+
+\begin{theorem}\label{thm:copy}
+For every integer $m\ge1$, all almost-entropic profiles satisfying
+\eqref{eq:rules} obey
+\begin{equation}\label{eq:copy}
+ m(D-d)\le c+m^2e+\tbinom m2 j
+             \le c+m^2e+\tbinom m2 z.
+\end{equation}
+\end{theorem}
+\begin{proof}
+It suffices by Lemma~\ref{lem:types} to prove the inequality for
+finite laws satisfying the FDs. Given $S$, sample $m$ independent
+triples $(H_i,K_i,P_i)$ from the conditional law of $(H,K,P)$.
+Write $U_i=H_i P_i$ and $W_i=U_1\cdots U_{i-1}$.
+
+First bound the information about a previous copy when $K_i$
+is known. For $\ell<i$, the Markov property gives
+\[
+ \mi{S}{H_\ell}{K_i}\le I(S;H_\ell)\le e .
+\]
+Given $H_\ell$, either $X$ or $Y$ recovers $P_\ell$. This common
+function has conditional entropy at most the mutual information
+of the two arguments. Hence
+\begin{align*}
+ \cond{P_\ell}{H_\ell K_i}
+ &\le \mi{X}{Y}{H_\ell K_i}\\
+ &\le \mi{X}{Y}{K_i}+\mi{X}{H_\ell}{YK_i}\le j+e.
+\end{align*}
+The second step expands $\mi{X}{YH_\ell}{K_i}$ in two orders.
+It follows that $\mi{S}{U_\ell}{K_i}\le2e+j$.
+The previous copies are independent given $S,K_i$. Applying the
+chain rule and subadditivity gives
+\begin{align*}
+ \mi{H_i}{W_i}{K_i}
+ &\le \mi{S}{W_i}{K_i}\\
+ &\le\sum_{\ell<i}\mi{S}{U_\ell}{K_i}
+ \le(i-1)(2e+j).
+\end{align*}
+
+Next charge the deficit to the information revealed about $S$.
+Since $\cond{P_i}{W_i}\ge\cond{P}{S}$ and
+$\cond{P_i}{K_i W_i}\le\cond{P}{K}$,
+\begin{align*}
+ D-d+g-e
+ &=\cond{P}{S}-\cond{P}{K}\\
+ &\le\mi{P_i}{K_i}{W_i}\le\mi{U_i}{K_i}{W_i}\\
+ &=\mi{U_i}{S}{W_i}+\cond{U_i}{SW_i}-\cond{U_i}{K_iW_i}\\
+ &\le\mi{U_i}{S}{W_i}+a-\cond{H}{K}+(i-1)(2e+j)\\
+ &\le\mi{U_i}{S}{W_i}+g+(i-1)(2e+j).
+\end{align*}
+Here $H_i,S$ determine $P_i$, and $\cond{H}{K}\ge D-k$.
+Cancel $g$, sum over $i$ and use
+$\sum_i\mi{U_i}{S}{W_i}=I(U_1\cdots U_m;S)\le c$.
+\end{proof}
+
+\paragraph{A budget-dependent estimate.}
+Let $R=5-D$. For the $Q_5$ budgets we have $d\le5-\delta$,
+$e\le R$, $z\le2R$ and $c\le3$. Thus~\eqref{eq:copy} gives
+\begin{equation}\label{eq:fivegap}
+  5-\alpha_5(\delta)\ \ge\
+  \frac{m\delta-3}{2m^2}\qquad(m\ge1).
+\end{equation}
+At $\delta=1$ take $m=6$ to get $119/24<5$. This proves strict
+separation without the finite enumeration in Proposition~\ref{prop:four}.
+For $0<\delta\le1$, taking $m=\ceil{6/\delta}$ gives the uniform
+improvement $5-\alpha_5(\delta)\ge 2\delta^2/49$, since $(x-3)/(2x^2)$
+is nonincreasing for $6\le x=m\delta\le7$. The rule uses only
+the varying table limit. No optimization over an enlarged LP is
+needed to evaluate it.

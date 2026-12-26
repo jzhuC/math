@@ -1,0 +1,199 @@
+\section{Changing one table defeats finite LPs}\label{sec:curve}
+The bound~\eqref{eq:fivegap} is strict for every positive $\delta$.
+Could a single linear inequality improve on five throughout the
+interval? We will construct databases whose output rate drops by
+$o(\delta)$. No fixed positive slope of improvement is possible.
+
+\begin{theorem}\label{thm:flat}
+For the fixed query $Q_5$ of Table~\ref{tab:queries},
+$\Sh=5$ on $[0,1]$. We have $\alpha_5(0)=5$ and
+\begin{equation}\label{eq:flat}
+ \frac{2}{49}\delta^2
+ \ \le\ 5-\alpha_5(\delta)\ \le\ 5\delta^{3/2}
+ \qquad (0<\delta\le1/64).
+\end{equation}
+The left inequality holds up to $\delta=1$. No fixed finite system
+of inequalities linear jointly in budgets and rates, even with
+auxiliary continuous variables, describes the hypograph of the
+true exponent. Any such LP with a fixed objective giving a safe upper bound is at least
+five throughout some right neighborhood of zero.
+\end{theorem}
+
+\subsection{How to lose a bit at one input}
+The key is to find rates where $D-d=1$, $z=0$ and $e$ tends to
+zero. The total entropy may grow. We will mix a small amount of
+each such example into a fixed feasible database. The construction
+uses binary words indexed by pairs of cells. The two attributes
+$X,Y$ each contain an altered version of the same word. With $H$
+either one recovers the required bit. Comparing the altered words
+reveals very little about which pair was selected.
+
+\begin{lemma}[Grid]\label{lem:grid}
+Let $n\ge4$ be even, $q=n^2/2$, $a=2\log_2 n$ and
+$W\sim1+\mathrm{Binomial}(2n-4,1/2)$. Put
+\[
+ \epsilon_n=\E\log_2\frac q{q-W},\qquad
+ L=a+q+\HH(W)+\E\log_2\binom{q-1}{W}.
+\]
+There is an almost-entropic profile obeying~\eqref{eq:rules} with
+$h(V)=h(XYP)=L+a$ and costs bounded as follows:
+\begin{equation}\label{eq:grid}
+\begin{aligned}
+ h(H),h(P)&\le a,& h(XY)&\le L+\epsilon_n,\\
+ h(KX),h(KY)&\le L+a/2,& h(KP)&\le L+a-1.
+\end{aligned}
+\end{equation}
+Moreover $L-a+\epsilon_n\le n^2$, and
+$\epsilon_n\le4/n$ for $n\ge8$.
+\end{lemma}
+\begin{proof}
+Partition an $n\times n$ grid into $2\times2$ squares. The two
+diagonals of each square pair its four cells. A random configuration
+$\mathcal R=(\pi,\sigma,R)$ consists of a uniform bijection $\pi$
+labeling the $q$ pairs by $[q]$, independent fair orientations
+$\sigma$ giving the two cells of each pair indices $0,1$, and an
+independent uniform word $R$ of $q$ bits. Choose $H=(b,\ell)$
+uniformly on $[q]\times\{0,1\}$ independently of this entire
+configuration. Locate its cell $(i,j)$. Let $U_i$ be the incidence
+vector of labels whose cell indexed 1 lies in row $i$, and let
+$V_j$ be its column counterpart. Set
+\[
+ X=(i,R\oplus U_i),\quad Y=(j,R\oplus V_j),\quad P=(b,R_b).
+\]
+Since paired cells share neither a row nor a column,
+$U_i[b]=V_j[b]=\ell$. Thus $HX$ and $HY$ each determine $P$.
+Conversely $XYP$ determines $H$, by using $b$ from $P$ to read
+the altered bit and recover $\ell$. For fixed $\mathcal R$ there
+are only $n$ values each of $X$ and $Y$, and only $q$ values of
+$P$ for $2q$ choices of $H$. This last factor two will give the
+single bit saved on $KP$.
+
+\begin{figure}
+\centering
+\(\begin{array}{cc|cc}
+  1_0&2_1&3_0&4_1\\
+  2_0&\mathbf{1_1}&4_0&3_1\\ \hline
+  5_1&6_0&7_1&8_1\\
+  6_1&5_0&8_0&7_0
+\end{array}
+\quad
+\begin{array}{ll}
+ \text{Selected cell}&(2,2)\\
+ \mathrm{supp}(U_2)&\{1,3\}\\
+ \mathrm{supp}(V_2)&\{1,2\}\\
+ \mathrm{supp}(U_2\oplus V_2)&\{2,3\}
+\end{array}\)
+\caption{The grid at $n=4$. Subscripts mark the two members of
+each pair. At the bold cell the selected label cancels.}
+\Description{In the upper left square the diagonals carry labels 1 and 2. The XOR at cell 2,2 contains 2 and 3 but not 1.}
+\label{fig:grid}
+\end{figure}
+
+\paragraph{Information in the difference.}
+In $S=XY$, replace the second word by its XOR with the first,
+$\Delta=U_i\oplus V_j$. Given $H$, the selected cell is uniform,
+and the first word is uniform independently of the cell and
+$\Delta$, by the mask $R$. Label $b$ is always absent from
+$\Delta$. The other diagonal in the selected square contributes
+exactly one nonzero bit. Outside that square the $2n-4$ cells on
+the chosen row or column belong to different pairs, each of
+which independently contributes a one with probability $1/2$.
+This gives the stated weight distribution $W$, even given
+$H,i,j$. Conditional on the weight and these data, the support
+is uniform on $W$-subsets of $[q]\setminus\{b\}$ by relabeling.
+Without $H$ it is uniform on $W$-subsets of $[q]$. Consequently
+\[
+ \HH(S\mid H)=L,\quad I(H;S)
+ =\E\log_2\frac{\binom q W}{\binom{q-1}W}=\epsilon_n .
+\]
+Since $\HH(S)\le a+2q$, we have $L-a+\epsilon_n\le n^2$.
+For $n\ge8$ the maximum of $W/q$ is at most $1/2$.
+The chord bound $-\log_2(1-x)\le2x$ on $[0,1/2]$ gives
+$\epsilon_n\le2\E W/q\le4/n$.
+
+\paragraph{Shortening the configuration index.}
+Using $\mathcal R$ itself as $K$ would be too expensive. For
+a fixed $0<\eta<L/3$, independently draw
+$M=\floor{2^{t(L-2\eta)}}$ sequences of $t$ independent
+configurations. Use this list as a codebook. Each pair $(h^t,k)$
+of a possible word of $H$ values and a list position specifies
+$s^t,p^t$ coordinatewise. Test the pair using the \emph{original}
+product law, before fixing the list, and retain it only if
+\begin{align*}
+ -t^{-1}\log_2\Pr[S^t=s^t]&\le L+\epsilon_n+\eta,\\
+ -t^{-1}\log_2\Pr[S^t=s^t\mid H^t=h^t]&\ge L-\eta .
+\end{align*}
+For uniform independent $h^t,k$ and a random list, failure has
+probability $o(1)$ by the law of large numbers. Discard a passing
+pair also if any other index yields the same $s^t$ for that $h^t$.
+Conditionally on $h^t$ and its own selected sequence, the other
+sequences are independent fresh samples. The second test bounds
+collision probability by $(M-1)2^{-t(L-\eta)}\le2^{-t\eta}$.
+By averaging, some fixed list retains a $1-o(1)$ fraction of
+the $2^{ta}M$ pairs.
+
+\paragraph{The surviving table.}
+The index $K=k$ fixes the configurations. Hence $KXY$ recovers
+$P$ from the cell locations, and $HK$ recovers $XY$. The other
+FDs were verified cell by cell. Outputs recover $h^t$ and then
+the surviving index, so every retained pair gives a different
+answer. The first test leaves at most $2^{t(L+\epsilon_n+\eta)}$
+values of $S^t$. Per index there are at most $n^t$ possible
+row values, $n^t$ column values, and $q^t$ values of $P^t$.
+These counts bound all costs in~\eqref{eq:grid} with at most
+$\eta$ excess on $XY$.
+
+Take the entropy profile of the uniform surviving table divided
+by $t$. With $n,\eta$ fixed the profiles are bounded. Along a
+converging subsequence as $t\to\infty$, both full and output
+rank tend to $L+a-2\eta$ and the FDs hold exactly. Take a
+second converging subsequence as $\eta\downarrow0$. Closedness
+gives~\eqref{eq:grid}. At each $K,P^t$ there were at most $2^t$
+choices of $H^t$, one bit per pair. Thus in the limit $d\ge D-1$,
+so $D-d=1$. The two bounds on $h(KX),h(KY)$ force $z=0$.
+\end{proof}
+
+\subsection{Returning to fixed budgets}
+We give two small linear building blocks. In $L_2$ let $h_1,h_2,k_1,k_2$
+be independent bits. Take $H=(h_1,h_2)$, $K=(k_1,k_2)$,
+$X=h_1\oplus k_1$, $Y=h_2\oplus k_2$, $P=H$. In $L_5$ let
+$K=X=Y$ be a single bit and $H,P$ constants. Both obey the
+FDs. Their costs in the order $(a,h(KX),h(KY),c,d,D)$ are
+$(2,3,3,2,4,4)$ and $(0,1,1,1,1,1)$, respectively.
+The sum attains $D=5$ at $\delta=0$ with $h(P)=2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+Write $a_n=2\log_2 n$ for the grid parameter and $G_n$ for its
+profile. For $0<\delta\le1/64$ take the largest even integer
+$n\le1/\sqrt{\delta}$. Then $n\ge8$ and
+$n\ge4/(5\sqrt{\delta})$. Use the conic combination
+\begin{equation}\label{eq:mixture}
+ \delta G_n+\left(1-\frac{a_n\delta}{2}\right)L_2
+      +\big(1-(L-a_n+\epsilon_n)\delta\big)L_5 .
+\end{equation}
+All weights are nonnegative since $n^2\delta\le1$.
+The $H,P$ costs are at most two and the $XY$ cost at most three.
+The $KX,KY$ costs are at most $4-\delta\epsilon_n$ each and
+the $KP$ cost is at most $5-\delta-\delta\epsilon_n$. The total
+and output ranks both equal $5-\delta\epsilon_n$. Thus every
+guard fits. Lemma~\ref{lem:types} now gives
+$5-\alpha_5(\delta)\le\delta\epsilon_n\le5\delta^{3/2}$.
+The other direction follows from~\eqref{eq:fivegap}.
+
+For the LP claim, the hypograph of an optimum described by finitely
+many joint linear constraints in budgets, auxiliary variables and
+rate would be polyhedral by projection. Restrict to the budget
+line in Table~\ref{tab:queries}. Concretely we allow constraints
+$Ax\le b+B\delta$ and a fixed linear objective in $x$, including
+any finite number of auxiliary coordinates. A safe LP upper
+bound $U$, clipped above at five, has a piecewise affine upper boundary with
+finitely many pieces. On a small right interval the clipped bound
+is affine and lies between $5-5\delta^{3/2}$ and five. Its intercept
+is five and its slope must be zero. Hence $U\ge5$ there, whereas
+$\alpha_5(\delta)<5$ for every positive $\delta$.
+\end{proof}
+
+This rules out any fixed finite menu of affine cuts or linear copy
+programs. It allows budget-dependent choice of $m$ from an
+infinite family, as in~\eqref{eq:fivegap}. It does not rule out
+nonlinear dependence on budgets or imply noncomputability.

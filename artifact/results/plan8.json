@@ -1,0 +1,48 @@
+{
+ "certified": {
+  "Shannon": "9/5",
+  "linear": "41/23",
+  "linear_dual": [
+   6,
+   2,
+   2,
+   2,
+   5,
+   1,
+   12,
+   11
+  ],
+  "grid_n": 32,
+  "grid_weight": "1/9000",
+  "verified_gain": "241560899626687939/95461900581446929612800",
+  "gain_strictly_above": "1/500000",
+  "entropy_upper": "77/43",
+  "core_algorithm": "5/3",
+  "finite_product_lower": "7/4"
+ },
+ "tests": {
+  "cases": 200,
+  "original_distinct": 5450,
+  "prefix_distinct": 9394,
+  "attained_scan_bound": 200,
+  "disjoint_scan": 81,
+  "disjoint_output": 0,
+  "products": [
+   {
+    "n": 2,
+    "M": 16,
+    "output": 128
+   },
+   {
+    "n": 3,
+    "M": 81,
+    "output": 2187
+   },
+   {
+    "n": 4,
+    "M": 256,
+    "output": 16384
+   }
+  ]
+ }
+}
