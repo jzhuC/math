@@ -17,6 +17,7 @@ SUFFIXES = {
 FILES = (
     "README.md",
     "审阅说明.md",
+    "CITATION.cff",
     "build.sh",
     "verify.sh",
     "rebuild.sh",

@@ -2,9 +2,11 @@
 A report joins departure records with airport observations by
 airport and hour, then counts distinct groups without the hour.
 Suppose an optimizer knows the relation sizes and which columns
-determine others. Do linear constraints on entropy suffice for the
-best possible exponent of this group count? When can hiding a
-second attribute change the answer?
+determine others. Acyclic FDs make full joins well behaved, but the
+projection can hide a determinant while exposing several of its
+consequences. The resulting tension is concrete: do linear entropy
+constraints still give the best possible exponent, and how many hidden
+attributes are needed before they become loose?
 
 These questions concern a bound that must hold for \emph{every}
 database consistent with the statistics. A standard method chooses
@@ -30,16 +32,6 @@ some topological order and exhibited a gap with four hidden variables.
 Their positive result does not, for example, apply to a hidden attribute
 $Z$ and visible attributes $A,B,X,Y$ subject to $AZ\to X$ and $BZ\to Y$.
 
-We determine the minimum number of hidden variables for a gap
-in set queries with distinct relation symbols.
-\emph{One always preserves tightness. Two suffice to break it.}
-More generally, arbitrarily many variables may be hidden if no
-determinant uses two of them. We give a packing formulation and a
-matching construction of databases. Each column records which input bounds
-are charged for one output increment. In the example, a table containing $Z$
-is charged for the increments at \emph{both} $X$ and $Y$.
-This rule can be compiled from the FDs before the sizes are known.
-
 \paragraph{A limitation even when just one table changes.}
 Consider five variables with $H,K$ hidden and $X,Y,P$ visible. Use
 \begin{equation}\label{eq:rules}
@@ -47,8 +39,8 @@ Consider five variables with $H,K$ hidden and $X,Y,P$ visible. Use
 \end{equation}
 The first rule makes $HK$ a key. The two middle rules let $H$
 recover $P$ with either of two attributes. The last rule lets $K$ recover $P$ with
-the pair. This asymmetry will force a
-restriction on actual databases that is invisible to the Shannon LP.
+the pair. This asymmetry forces a restriction on actual databases that is
+invisible to the Shannon LP.
 
 We hold all size bounds fixed except the one on a table with
 attributes $KP$. Let it decrease from $N^5$ to $N^{5-\delta}$,
@@ -59,16 +51,16 @@ $\alpha_5(\delta)$ for the true output exponent, we prove
   \qquad \lim_{\delta\downarrow0}
       \frac{5-\alpha_5(\delta)}{\delta}=0.
 \]
-A finite piecewise affine upper bound cannot improve on five
-arbitrarily close to zero. This applies to LPs with fixed matrix and
-objective, affine right-hand sides and any fixed finite number
-of auxiliary variables. The obstruction survives
-projection onto just a single input budget and the output rate.
-The proof combines an infinite family of upper bounds with a
-sequence of achievable rates that approach five to first order. We also give a
-closed-form quadratic improvement on Shannon. In a relaxation with $m\ge2$ copies of
-the hidden pair and $P$ conditional on $XY$, the exact threshold
-for improvement is $\delta>1/(m+1)$.
+A finite piecewise-affine upper bound cannot improve on five
+arbitrarily close to zero. This applies to LPs with a fixed matrix and
+objective, affine right-hand sides, and any fixed finite number of
+auxiliary variables. The obstruction survives projection onto a single
+input budget and the output rate. The proof combines an infinite family
+of upper bounds with achievable rates that approach five to first order.
+We also give a closed-form quadratic improvement on Shannon. In the
+specified relaxation with $m\ge2$ copies of the hidden pair and $P$
+conditional on $XY$, the exact threshold for improvement is
+$\delta>1/(m+1)$.
 
 \paragraph{What an evaluator needs to know.}
 A bound on the number of groups does not by itself give a way to find

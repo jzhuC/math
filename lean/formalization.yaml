@@ -1,0 +1,14 @@
+project: ProjectionJoinBounds
+language: Lean 4
+status: partial
+manuscript: ../preprints/projection-join-bounds/paper/main.pdf
+files:
+  - path: ProjectionJoinBounds/Dominance.lean
+    source: ../preprints/projection-join-bounds/artifact/formal/Dominance.lean
+    scope: integer block domination and sparse packing
+  - path: ProjectionJoinBounds/Five.lean
+    source: ../preprints/projection-join-bounds/artifact/formal/Five.lean
+    scope: five-variable arithmetic certificates
+verification:
+  command: bash ../preprints/projection-join-bounds/artifact/src/lean.sh
+  limitations: probability, limiting, real-valued, and algorithmic arguments remain in the manuscript
