@@ -17,7 +17,10 @@ SUFFIXES = {
 FILES = (
     "README.md",
     "审阅说明.md",
+<<<<<<< HEAD
     "CITATION.cff",
+=======
+>>>>>>> origin/main
     "build.sh",
     "verify.sh",
     "rebuild.sh",

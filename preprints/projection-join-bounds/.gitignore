@@ -1,0 +1,26 @@
+# TeX build products
+build/
+build-tectonic-*/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+
+# Local research inputs and scratch outputs
+work/
+literature/
+.extract/
+

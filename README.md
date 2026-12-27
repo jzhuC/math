@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Projection and Join Size Bounds
 
 This repository contains one research manuscript and its supporting proof
@@ -38,3 +39,30 @@ the mathematical proofs of the asymptotic statements.
 This is a public research draft. It has not been accepted or peer reviewed.
 The repository preserves versioned releases and records known verification
 limits in the manuscript-family README.
+=======
+# Math
+
+A catalog of mathematical research, formalization, and reproducible preprints.
+
+## Families
+
+- [Projection and Join Bounds](preprints/projection-join-bounds/) — exact bounds and certificates for projected conjunctive queries under acyclic functional dependencies.
+- [Lean formalization](lean/) — Lean sources and formalization metadata associated with the catalog.
+
+See [CONTENTS.md](CONTENTS.md), [overview.md](overview.md), and [history.md](history.md) for the catalog map and release notes.
+
+## Repository layout
+
+```text
+math/
+├── README.md
+├── CONTENTS.md
+├── overview.md
+├── history.md
+├── lean/
+└── preprints/
+    └── projection-join-bounds/
+```
+
+This repository is a catalog. Each preprint family keeps its paper, artifact, experiments, review material, and citation metadata together.
+>>>>>>> origin/main

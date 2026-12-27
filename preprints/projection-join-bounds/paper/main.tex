@@ -30,6 +30,7 @@
 \author{Jiazhu Chen}
 \affiliation{\institution{East China Normal University, Shanghai, China}\city{}\country{}}
 \begin{abstract}
+<<<<<<< HEAD
 Projected conjunctive queries can loosen Shannon size bounds even when
 their functional-dependency graph is acyclic, because projection can hide
 determinants. For distinct relation symbols and guarded acyclic FDs, we
@@ -42,6 +43,25 @@ exponent decreases with zero right derivative at $\delta=0$. We prove a
 fixed-finite-affine LP obstruction, exact conditional-copy thresholds,
 and a worst-case optimal intersection plan on a connected eight-variable
 extension. The artifact checks the certificates and 60 controlled cases.
+=======
+How many attributes can a join project away before the Shannon
+size bound becomes loose? Given relation sizes and acyclic functional
+dependencies, we prove tightness for one hidden attribute, and more
+generally for at most one hidden attribute per determinant.
+A fractional packing with at most one column per output attribute
+computes the bound. Two hidden attributes suffice for a gap. We vary
+one table limit in a fixed five-attribute query. The Shannon exponent
+stays constant while the true exponent drops with zero initial slope.
+Every upper bound computed by a finite LP with fixed matrix and
+objective and affine right-hand sides therefore misses the gap on
+some interval. Using conditional copies and random grids, we bound
+the loss and identify the exact number of triples a repeated-copy
+relaxation needs to detect it. On a connected eight-attribute
+extension, these phenomena coexist with a worst-case optimal
+algorithm based on list intersections. Its time exponent is strictly
+below the degree-aware submodular width on the original query
+throughout the interval of separation.
+>>>>>>> origin/main
 \end{abstract}
 \maketitle
 %%% do not modify the following VLDB block %%
