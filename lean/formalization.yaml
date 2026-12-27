@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 project: ProjectionJoinBounds
 language: Lean 4
 status: partial
@@ -13,17 +12,3 @@ files:
 verification:
   command: bash ../preprints/projection-join-bounds/artifact/src/lean.sh
   limitations: probability, limiting, real-valued, and algorithmic arguments remain in the manuscript
-=======
-name: ProjectionJoinBounds
-version: 0.2.0-catalog
-lean_version: "4.19.0"
-source_family: "preprints/projection-join-bounds"
-dependencies:
-  - Std
-modules:
-  - ProjectionJoinBounds.Dominance
-  - ProjectionJoinBounds.Five
-scope:
-  - "Selected integer-valued polymatroid and arithmetic statements"
-  - "No probabilistic sampling formalization"
->>>>>>> origin/main

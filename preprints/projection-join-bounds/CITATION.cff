@@ -14,7 +14,3 @@ abstract: >-
   A reproducible research release for projection and join-size bounds under
   acyclic dependencies, including exact certificates, controlled experiments,
   and the accompanying manuscript.
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main

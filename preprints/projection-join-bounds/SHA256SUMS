@@ -1,12 +1,8 @@
-<<<<<<< HEAD
-72431020e18063cb5e94a4bf0e66fbaf7e341ddd3a0bcad12a1478191d647ddd  CITATION.cff
-=======
 7cc83f3c95e999be4d6776e40d8c3155be85387458dab5fec30860849cd55357  .gitignore
-541c2b8ce61f1e4d4aae2dc30bad969c960ed487d3bbe770c2e590e519370c3f  CITATION.cff
+72431020e18063cb5e94a4bf0e66fbaf7e341ddd3a0bcad12a1478191d647ddd  CITATION.cff
 db9eaf25a598fb8e510791735d3dea128e646c1bf8010204419f4645639a1619  CONTRIBUTING.md
 a3055931e02327f29e591fc59a779f2b18925442b19074b4be0c982d0a3492d7  LICENSE-CHOICE.md
 ef3f6e9ca880e4398b11e7591b706224a1428b02d652339f961ebf35f179e464  PUBLICATION_CHECKLIST.md
->>>>>>> origin/main
 5a12cd7f42656249eef0e0851c6c1fba9a9339a1a1e4ee5554f3df9e9736d7e7  README.md
 df6a3a0c6c9ee0aca5ff201fe4e488903f8fdcb052c4a2bf2160e5849a54d08d  artifact/certificates/copies_2.json
 2681825c72504cc5f5cb6201542d3220f9852122c08ee4bfe23a18b1d9fa78b7  artifact/certificates/copies_3.json
@@ -68,39 +64,24 @@ a40aab8564940538a81a4475006c91ddaf9dd24a5f5c4c9ff35285a84cc26b9a  experiments/re
 d82c40fd09e86f870105ec442ae9e5bdb1e0944dbde5f61ff5f1dd13fa1e8e6b  experiments/threshold/results/threshold.csv
 f5cf16efaf306f948aca5aae18ee3661a6137229cd9ff565a1c79e13c330e4df  experiments/threshold/results/threshold.json.gz
 9becd7ddb583c3cc5c9b06a20c905d3860a1b0f1716c3230053cade1e3dfe14a  experiments/workload.py
-<<<<<<< HEAD
 dc45a45755b9ff9b6adf33f425d3ef12d769e400647192d5d8a8a370bc10ed58  package.py
-=======
-dbea16ffd1622b60526bc2d3f913f71c96ffb6662010778ee177228bec5f2f93  package.py
->>>>>>> origin/main
 0590db3b8d255a3af91982ab710f3ace5fcaa52434020c9af8a4f141b00b68f3  paper/ACM-Reference-Format.bst
 28b1c890f4aaa11ff8b7eec32c08af41823316460ea3885a94380f2f11833172  paper/TEMPLATE.md
 4e2fd29fc8a45c3d02facb616ed29954d7932891883185460bf374303036f3e1  paper/acmart-source/acmart.dtx
 fa7daaa9375775ce699f33f909667bdb83c0408fd8d67606926df86c346c4044  paper/acmart-source/acmart.ins
 c3c7c49085d4c8d722ca98937b2378619b45dd0b5bd1456bcd61be95d8b954f1  paper/acmart-source/lppl.tex
 2f949e6e3f2a79f2cdc218b9dcdbaa7dd451adb4ee0be1af6dc7ebe00b318ea7  paper/acmart.cls
-<<<<<<< HEAD
 0a52aeb9c20cd17249f8a117bf1f18761a52d710ddc9aac820b9f9aefa6ef470  paper/closing.tex
-=======
-f4247b13c9e5c4524493b183f2ca838a37e6848c6a55781cdc81199be1990d41  paper/closing.tex
->>>>>>> origin/main
 f7e9214c5db08899bbd8fe2a7c94ea6fc3138b6995a271f3d0fc7327261ebe64  paper/copy-terms.tex
 86e1c8ad3ba6a008ec9d7097dbf62b5f98505b428182f91def8c07e3c6722b02  paper/curve.tex
 646bbb9a80fa4b3b955632d7c9d5950f1a332db25e40848f469d14cd4e921bb7  paper/endpoints.tex
 8cd1305ba8d26b9bde15dfeba01a578979ae05a9db019d560413a8361665b33c  paper/execution.tex
 171aa2f39c75eabd7febd5fd16d1b61d6cef352e4502158385610bb0f3a4540b  paper/experiments.tex
 b00810e333de17385fbd6022bf63ab54f09f4e854e62258c93293b0093be4f98  paper/gap.tex
-<<<<<<< HEAD
 e1f8fe4015a36c36e819a139f0df4d08a4bab4e5c0a16565faba8f196570ba96  paper/intro.tex
 6c318c3bac30f742d42496dfa535c73bf834e9b2ae01dae19eb7c03dbc887111  paper/linear.tex
 d6ac7e8a6629119b22fd403461a5cf18e941addb83d47ff61dffb750cba8595c  paper/main.pdf
 6852254f2f5c668e92d647ca225fa0db8c94c6380a4680d64bbd3bd9ecffec4a  paper/main.tex
-=======
-f72bcba8947e3af6c93e9acfc2edd3b6d43858b746ccdde74f46146860dcdcac  paper/intro.tex
-6c318c3bac30f742d42496dfa535c73bf834e9b2ae01dae19eb7c03dbc887111  paper/linear.tex
-91bfa42490a79b9b89ee72d5e61ba3e91b1111312202176c7ad53de39e75415e  paper/main.pdf
-b0c2bec0b52db3db42b9cec09a2d422c4ce091f976f159c21d1bb58aa44e0953  paper/main.tex
->>>>>>> origin/main
 3b03fc8012bf2d62863d6f3dda2e52c2222135213d374bc33ed92712aff1bc1e  paper/model.tex
 bcfb55f50c36ae8022d731776509bb8ff18119fb2b98dbc0d2232d4cda5aff3d  paper/packing.tex
 aa771e6a04d7012c0138c5cbc1360ce1b501eb2646fd6542e0e139a6c6aa68c3  paper/plateau.tex
@@ -118,7 +99,4 @@ c2515623d358153de2b7ee364a48dfa2623a4bb874f3f658acecabbc6b6528eb  review/checks.
 0890f855819c4d9cbfb2fdc1aef8c8027bf28827fee263e890ad24b8cb749acb  review/literature.md
 a37f9f909937dd065e792a853569f455bdc33c9430b0a189d01e3887fae93c05  review/proof-map.md
 e0451c9b98c85ee7f61414d0e0dcc5013215410e052a9edb8931fdf26c7d70eb  verify.sh
-<<<<<<< HEAD
 1417feecae96139732b18fccf1bf7b8e6aab8606db2f56b9959ba81eb29ce70f  审阅说明.md
-=======
->>>>>>> origin/main
