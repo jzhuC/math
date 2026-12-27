@@ -1,0 +1,12 @@
+{
+  "protocol_sha256": "64008da149f387d00947d2a2c93dea0d5bed68b333fff0d6f2f12ac6930e7e9d",
+  "python": "3.10.12",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "sqlite": "3.37.2",
+  "machine": "x86_64",
+  "thread_limit": 1,
+  "solver": "SciPy HiGHS dual simplex",
+  "timing": "shared CPU, one warmup pass and five timed passes",
+  "cpu": "Intel(R) Xeon(R) Platinum 8475B"
+}

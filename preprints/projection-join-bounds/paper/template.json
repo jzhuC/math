@@ -1,0 +1,15 @@
+{
+  "official_page": "https://www.vldb.org/2027/formatting-guidelines.html",
+  "upstream_commit": "39c95f5c6fcbe652a83be24e4eff8f2134cd3fbc",
+  "files": {
+    "acmart.cls": "2f949e6e3f2a79f2cdc218b9dcdbaa7dd451adb4ee0be1af6dc7ebe00b318ea7",
+    "pvldb.sty": "52ad3948f3231b31d2ac90f470c1759e7f96add7b577ec4e267dfbdc87fc4eb2",
+    "ACM-Reference-Format.bst": "0590db3b8d255a3af91982ab710f3ace5fcaa52434020c9af8a4f141b00b68f3",
+    "acmart-source/acmart.dtx": "4e2fd29fc8a45c3d02facb616ed29954d7932891883185460bf374303036f3e1",
+    "acmart-source/acmart.ins": "fa7daaa9375775ce699f33f909667bdb83c0408fd8d67606926df86c346c4044",
+    "acmart-source/lppl.tex": "c3c7c49085d4c8d722ca98937b2378619b45dd0b5bd1456bcd61be95d8b954f1"
+  },
+  "regenerated_class_match": true,
+  "pdftex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+  "bibtex": "BibTeX 0.99e (TeX Live 2026)"
+}

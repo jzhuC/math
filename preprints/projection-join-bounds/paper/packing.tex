@@ -1,0 +1,177 @@
+\section{One hidden variable per determinant}\label{sec:packing}
+An output increment can be charged to a table if that table, together
+with earlier outputs, determines the increment. Which tables must
+be charged? We first give a proof using $h$ and then remove the
+dependence of the charging rule on $h$.
+
+\begin{theorem}[Projection with sparse hidden premises]\label{thm:packing}
+Suppose the FD graph is acyclic and $|U\cap Z|\le1$ for every
+determinant $U$. Any polymatroid $h$ satisfying these FDs admits
+a coverage profile $g$ with at most $|O|$ blocks satisfying
+\[
+  g(E)\le h(E)\quad(E\subseteq V),\qquad g(O)=h(O),
+\]
+and all the same specified FDs. Consequently
+$\Cov=\Lin=\Ent=\Sh$ and, for every scale $N$,
+\begin{equation}\label{eq:round}
+ 2^{-|O|}N^{\Sh}\ \le\ W_Q(N,\BB)\ \le\ N^{\Sh}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a topological order $\prec$. Let
+$x_1,\ldots,x_s$ be its visible subsequence. Put $A_i=\{x_j:j<i\}$
+and $r_i=\cond{x_i}{A_i}$. Make one block of weight $r_i$ on
+\[
+ B_i=\{x_i\}\cup\{z\in Z:z\prec x_i,\ \cond{x_i}{A_i z}=0\}.
+\]
+Among the visible attributes only $x_i$ carries this block. If
+$E$ meets $B_i$, then $\cond{x_i}{A_i E}=0$. Thus
+\begin{align}
+ g(E)&=\sum_{i:E\cap B_i\ne\varnothing} r_i
+       \le \sum_i\mi{x_i}{E}{A_i}\notag\\
+     &=h(E)-\cond{E}{O}\le h(E).\label{eq:charge}
+\end{align}
+At $E=O$ the block weights sum to $h(O)$.
+
+A block respects $U\to v$ precisely when either it has weight
+zero, or membership of $v$ implies that some member of $U$ also
+holds the block. Suppose $r_i>0$ and $v\in B_i$. In both possible
+cases, $v=x_i$ or $v$ hidden, we have $\cond{x_i}{A_i v}=0$.
+The FD and diminishing returns give $\cond{x_i}{A_i U}=0$.
+All visible members of $U$ are in $A_i$ by the order. If these
+were the whole determinant, $r_i$ would vanish. So $U$ has a
+unique hidden member $z$. It precedes $x_i$ and suffices together
+with $A_i$ to determine $x_i$. Hence $z\in B_i$. This is where the
+one-hidden-member hypothesis enters.
+
+Use an optimal $h$ and let each block independently take
+$\floor{N^{r_i}}$ values. Give each attribute the tuple of its
+blocks and project the product table onto the input scopes. The
+holder condition proves the FDs. By~\eqref{eq:charge}, every input
+fits. All product choices are visible, so the number of outputs is
+at least $\prod_i\floor{N^{r_i}}\ge 2^{-s}N^{h(O)}$.
+\end{proof}
+
+\paragraph{What the construction preserves.}
+The normal-minorant lemma of Abo Khamis et al.~\cite[Lemma 3.13]{normal}
+decreases all subset ranks while preserving the full rank and all
+singleton ranks. This is particularly useful for unary premises.
+Decreasing the rank of a \emph{composite} determinant can invalidate
+an FD, and decreasing the output rank can change the objective.
+Here we preserve the output and the indicated dependencies. We allow
+both the full rank and the singleton ranks to decrease. When the
+output is a topological prefix, any rules pointing into the remaining
+hidden suffix can instead be handled by setting that suffix constant.
+Theorem~\ref{thm:packing} handles hidden predecessors of visible heads.
+
+\subsection{An LP compiled from the dependencies}\label{sec:compile}
+Process all vertices in topological order. Initialize $C_v=\{v\}$.
+For each rule $U\to v$, set $C_v=\bot$ if $U$ has no hidden member.
+Otherwise union $C_z$ into $C_v$, where $z$ is its unique hidden
+member. Treat $\bot$ as absorbing. In particular, when several
+rules define a head, \emph{all} of them are processed. With
+$J=\{i:C_{x_i}\ne\bot\}$ solve
+\begin{equation}\label{eq:packing}
+\begin{aligned}
+ &\text{maximize} &&\sum_{i\in J} r_i\\
+ &\text{subject to}&&
+ \sum_{i\in J:e\cap C_{x_i}\ne\varnothing}r_i\le b_e
+                    &&(e\in\edges),\\
+ &&&r_i\ge0 &&(i\in J).
+\end{aligned}
+\end{equation}
+\begin{proposition}\label{prop:compact}
+The value of~\eqref{eq:packing} is $\Sh$. The matrix has at most
+$|O|$ columns and one budget row per input.
+\end{proposition}
+\begin{proof}
+Starting at a positive increment $x_i$ in the preceding proof,
+follow every required hidden predecessor. The argument for FD
+heads keeps the entire traversal inside $B_i$. A visited head
+cannot have an all-visible determinant. Hence $C_{x_i}\subseteq
+B_i$ and $i\in J$, so the increments fit~\eqref{eq:packing}.
+Conversely each unblocked support meets every determinant of
+every head it contains, by construction. Its only visible member
+is its starting vertex. Independent blocks of the specified weights
+therefore realize any feasible packing as a coverage profile.
+\end{proof}
+
+For example, with $AZ\to X,BZ\to Y$ and only $Z$ hidden,
+the columns are $A,B,ZX,ZY$. Give $AZX,BZY$ budget four,
+$AX,BY$ budget three and $Z$ budget two. Weights $2,2,1,1$
+attain six. The rows $AX,BY$ give a matching dual cover.
+Both $ZX$ and $ZY$ charge $AZX$, since both meet it at $Z$.
+
+\paragraph{A directly checkable dual.}
+Let $\lambda_e\ge0$ cover each column to weight at least one.
+For an unblocked $i$, distribute one unit among the incident
+edges with amounts $t_{ie}\le\lambda_e$. Whenever $t_{ie}>0$,
+take a path of required predecessors from $x_i$ to a vertex of
+$e$. Along the path, for $M=A_i e$, a step from $v$ to $z$
+uses a rule $U\to v$ with $U\subseteq A_i z$, giving
+\[
+ \cond{v}{M}\le \cond{z}{M}+\cond{v}{U}.
+\]
+This follows by adding $z$ and then reducing the conditioning set.
+Telescope to the endpoint in $e$, multiply by $t_{ie}$, and use
+$r_i=\mi{x_i}{e}{A_i}+\cond{x_i}{A_i e}$. For a blocked $i$
+use $M=A_i$ and a path ending in an all-visible determinant, with
+weight one and all $t_{ie}=0$. The last conditional is paid by
+that FD. By~\eqref{eq:charge}, the information terms charged to
+$e$ sum to at most $\lambda_e h(e)$. Accumulating the FD charges
+$\mu_{Uv}$ yields a Shannon proof
+\[
+ h(O)\le\sum_e\lambda_e h(e)+\sum_{U\to v}\mu_{Uv}\cond{v}{U}
+\]
+valid on all polymatroids. The number of grouped terms is polynomial in the
+query size. Expanding rational coefficients into unit copies
+need not be. Translating such a proof into an exact projected
+evaluation requires additional work~\cite{panda}.
+
+\subsection{What projection and fractional covers alone miss}
+We compare with a class of scalar derivations. Starting with
+$h(e)\le b_e$, one may project to a subset, augment a set by its
+FD closure at the same cost, and bound a target by any fractional
+cover using previously bounded sets~\cite{agm}. Repeat in any order.
+This comparison allows derived projections and arbitrarily many
+applications of these rules.
+
+Let $k=2m+1\ge3$ and hide $z$. Give binary atoms $zx_1$ and
+$x_i x_{i+1}$ for $1\le i<k$ a common budget $c$. Add a guard
+$G(z,x_2,\ldots,x_k)$ of budget $g\in[mc,(m+1)c]$ with the sole
+FD $zx_2\cdots x_{k-1}\to x_k$. The guard can be ternary when
+$k=3$.
+
+\begin{proposition}\label{prop:scalar}
+The Shannon optimum is $kc/2$. The infimum cost of a scalar
+derivation for $O=x_1\cdots x_k$ is $((m+1)c+g)/2$.
+\end{proposition}
+\begin{proof}
+The packing has private columns for the first $k-1$ outputs
+and one $zx_k$ column. Its binary rows form a cycle. They give
+the stated upper bound by summation, attained by $c/2$ on each
+column, as $G$ sees $k-1$ columns.
+
+A scalar derivation can cover the key $zx_1\cdots x_{k-1}$
+by taking weight $1/2$ on each of $G,zx_1$ and the $m$ disjoint
+pairs $x_{2j-1}x_{2j}$ for $1\le j\le m$. Then use the FD.
+For the reverse direction it suffices to exhibit set functions
+respecting every permitted rule and input bound. At $g=mc$ use
+the packing profile. At $g=(m+1)c$ use
+\[
+ f(S)=c\max\big\{|S\cap L|,|S\cap R|\big\},
+\]
+where $L$ consists of the odd-indexed outputs and $R$ consists
+of $z$ and the even-indexed outputs. Both sides have size $m+1$.
+The function is monotone and satisfies every fractional cover
+inequality, since each of the two additive functions does. The FD
+premise contains $R$, so closure is free. Each input fits and
+$f(O)=f(V)=(m+1)c$. Thus even allowing the extra FD $O\to V$
+after keeping one witness per answer does not help. Interpolating these two witnesses gives the
+claimed lower bound for every intermediate $g$.
+\end{proof}
+At the upper endpoint even a guard whose size is redundant for
+the packing leaves a gap of $c/2$ in the scalar calculus. This
+separation concerns the specified rules. It does not exclude
+other estimators that exploit the structure of this family.

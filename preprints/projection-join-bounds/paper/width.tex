@@ -1,0 +1,57 @@
+\subsection{The cost of restricting the rank model}\label{sec:fourwidths}
+The query $Q_8$ separates the four models of Section~\ref{sec:model}. This comparison
+also identifies precisely what the tree decomposition can gain by
+changing the feasible cone.
+
+\begin{proposition}\label{prop:widths}
+For $0<\delta\le1$, on $Q_8$ we have
+\[
+ \Cov=35/4<\Lin=9-2\delta/23<\Ent<\Sh=9 .
+\]
+For each of these cones, either order of optimization defining
+the widths gives exactly its output optimum.
+\end{proposition}
+\begin{proof}
+Place weight $5/2$ on each of $A$ and $KX$ and weight
+$5/4$ on each of $C$, $BHK$ and $HKP$. These blocks meet the
+caps even at $\delta=1$. For the upper bound charge a quarter
+each on $ABH$, $BKX$, $AXY$ and a half each on $CAP$, $CBXY$. Each legal block touching $A,B,C$
+or $X$ pays at least one. If a block touches $Y$ it must also
+touch $H$ or $K$, giving the remaining quarter. A block touching
+only $P$ among outputs must touch both $H,K$. This proves
+the coverage claim. The two non-output bags of our path cost
+at most $25/3<35/4$ even under Shannon, while the output bag
+is forced by the clique. This proves the width claim for all four cones.
+
+For linear ranks, in the core contracted by $ABC$ write
+$p=\cond{P}{ABC}$ in the original profile. The costs
+\begin{gather*}
+ s+t+a,\quad t+h(KX),\quad t+h(KY),\quad t+d,\\
+ s+c,\quad D,\quad s+u+p,\quad t+u+c
+\end{gather*}
+are at most five except the fourth, at most $6-\delta$.
+Weight them by $(6,2,2,2,5,1,12,11)$ in order. Their sum minus
+$23F'$ is
+\[
+ 2(3a+b+2c+d-5D)+12(c+p-D)\ge0
+\]
+by Lemma~\ref{lem:lin}. Thus $23F'\le207-2\delta$.
+To attain the bound, in the order $L_1,L_2,L_5,L_6,A,B,C$
+use the affine interpolation from weights
+$(0,1,1,0,2,1,1)$ at zero to
+$(1,3,2,2,9,4,5)\cdot 5/23$ at one, with private source
+components. Direct substitution gives equality in all eight costs.
+The weights remain nonnegative through $3/2$, and the other
+guards cost at most $D=5$. Here the extrapolation concerns
+only the linear construction. As in Proposition~\ref{prop:lin5},
+\eqref{eq:eightgap} beats the linear rate on $(0,1/4096]$ and
+interpolation with $3/2$ gives strict improvement up to one.
+
+If only nonnegative modular profiles are
+allowed, the FDs force weights zero on $X,Y,P$. The three
+pair caps on $AB,AC,BC$ give $15/2$ on the visible attributes,
+attained by $5/2$ on each of $A,B,C$ and zero elsewhere. On the
+same path the middle bag then costs at most five for any modular
+profile, and the last at most $15/2$. Thus this modular analogue
+of either width is $15/2$.
+\end{proof}

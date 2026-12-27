@@ -1,0 +1,29 @@
+PASS LP primal and dual witnesses for the four models, example dual, printed rank and CMI tables
+PASS four-variable cones {'Shannon_rays': 41, 'Ingleton_rays': 35, 'substituted': 6}
+PASS ordered tuple substitutions {'ordered_quadruples': 1048576, 'after_pair_symmetries': 278784, 'minimum_slack': 0}
+PASS conditional copies, affine local slacks and full expansions for 2 to 4 triples
+PASS grid and budget algebra, six linear ranks, coverage and bags, Q8 evaluation
+PASS 16 corruptions of the bundled LP and copy proofs rejected
+PASS 1335 rational budget tests (finite regression only)
+PASS generated Lean statements and proof steps match the bundled copy identities
+PASS 8 primal/dual certificates, 2 threshold constructions, 2 affine continuations and 8 negative tests
+PASS 60 full Shannon, 60 compact, 120 single-step AGM certificates and 60 recursive bounds
+Strict gains vs recursive AGM-FD: 11 ties: 49
+PASS 60 SQLite natural joins and distinct counts
+PASS 60/60 matched by a family-specific argument after inspecting the design
+PASS 416 LP certificates and 312 constructive matches on 52 flight records
+PASS 52 direct moment bounds match log objectives
+PASS 15 Q8 probe tests, 6 with full reference enumeration
+PASS printed synthetic counts, timing medians, real-data controls and Q8 counts
+PASS 26 unique citation keys, no unused or missing entry
+formal/Dominance.lean
+'JoinBounds.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinBounds.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JoinBounds.one_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/Five.lean
+'Five.allShannon' depends on axioms: [propext]
+'Five.witness' does not depend on any axioms
+'Five.upper2' depends on axioms: [propext, Quot.sound]
+'Five.upper3' depends on axioms: [propext, Quot.sound]
+'Five.cap3' depends on axioms: [propext, Quot.sound]
+PASS finite checks complete

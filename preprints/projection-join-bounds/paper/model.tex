@@ -1,0 +1,102 @@
+\section{Model and attainable rates}\label{sec:model}
+A conjunctive query is a hypergraph on attributes $V$. A hyperedge
+$e\in\edges$ denotes an input $R_e$ on that scope. Scopes may repeat,
+relation names are distinct, and $\bigcup_e e=V$. Write $O$ for the
+visible attributes and $Z=V\setminus O$ for the hidden ones. The answer
+is the set $Q(O)=\pi_O(\Join_{e\in\edges} R_e)$. Domains are finite
+and may grow. Concatenation denotes union of attribute sets.
+Each FD $U\to v$ has a designated \emph{guard}, an input containing
+$Uv$ in which agreement on $U$ implies agreement on $v$. We split
+multi-attribute heads and omit trivial FDs. The graph with arcs
+$u\to v$ for all $u\in U$ is a DAG unless stated otherwise.
+
+For log budgets $\BB=(b_e)_{e\in\edges}\ge0$, let $W_Q(N,\BB)$ be
+the largest number of distinct answers when each relation has at
+most $\floor{N^{b_e}}$ tuples. The scale $N$ is an integer at least
+two. For a cone $\mathcal K$ of set functions on $V$, consider
+\begin{equation}\label{eq:objective}
+ \max_{h\in\mathcal K}\{h(O):h(e)\le b_e,\ \cond{v}{U}=0\
+                      \text{ for each FD}\},
+\end{equation}
+where $\cond{X}{Y}=h(XY)-h(Y)$. A polymatroid is a monotone submodular function with
+$h(\varnothing)=0$. Write
+$\mi{X}{Y}{L}=\cond{X}{L}-\cond{X}{LY}$, nonnegative by these axioms.
+Use $\Sh$ for~\eqref{eq:objective} over all polymatroids and $\Ent$
+over the closed cone of almost-entropic profiles, the closure of
+entropy vectors of finite laws. All entropies are in bits. The
+feasible sets are compact since $h(V)\le\sum_e b_e$.
+
+Two smaller cones will be useful. A coverage profile is a sum of
+functions $r\ind\{B\cap E\ne\varnothing\}$ of $E$, with $r\ge0$.
+Think of an independent block of weight $r$ held by each attribute
+in $B$. A linear rank is the dimension of the sum of subspaces
+assigned to the chosen attributes over a finite field. We take the
+closed conic hull over such ranks, allowing different fields in
+different summands. The corresponding optima satisfy
+\[
+ \Cov\ \le\ \Lin\ \le\ \Ent\ \le\ \Sh .
+\]
+Indeed a block is a scaled rank-one profile, and linear ranks are
+rescaled entropies of linear images of uniform vectors. We use the
+standard closed-cone property of almost-entropic profiles~\cite{suciu}.
+In particular one may add independent components with arbitrary
+nonnegative real weights.
+
+\begin{lemma}[Exact FDs and limits]\label{lem:types}
+For cardinality budgets and FDs,
+$\lim_{N\to\infty}\log_N W_Q(N,\BB)=\Ent$.
+Each feasible almost-entropic profile is a limit of rescaled profiles
+of finite laws obeying the FDs exactly, with costs at most $\BB$.
+The almost-entropic cone is closed under contraction
+$h_A(E)=\cond{E}{A}$.
+\end{lemma}
+\begin{proof}
+For the upper bound select one joining witness for each distinct answer.
+The uniform law on these witnesses has output entropy equal to the
+log of their number. Divide by $\log_2 N$. This gives a feasible
+profile, including the FD equalities. For empty answers the upper
+bound is immediate.
+
+We detail the reverse argument~\cite{gt,suciu} because we will use
+inequalities proved for laws satisfying exact FDs. Approximate a
+feasible profile $h$ by a finite law, then approximate its probabilities
+by rationals. Write $h'$ for the latter profile, with coordinate
+errors at most $\epsilon$. For a large multiple $m$ of the common
+denominator, form the joint type class, the table of all length-$m$
+sequences with these exact frequencies. The projection onto $E$
+is the corresponding marginal type class. By the multinomial formula
+its log size is $mh'(E)+o(m)$. All fibers over a given projection
+have the same size by permutation of positions. The same holds
+between nested projections.
+
+For each FD, at each determinant value keep the most frequent head
+value among remaining rows. The loss in log table size is at most
+$m h'(v\mid U)+o(m)$ by the original maximum number of extensions.
+For each atom keep the most frequent $\floor{2^{m b_e}}$ projected
+values, or all if fewer. The loss is at most
+$m(h'(e)-b_e)_++o(m)$, with $x_+=\max(x,0)$. Deletions preserve all
+previous restrictions. For a fixed query the total loss is at most
+$O_Q(m\epsilon)+o(m)$. For the uniform law on the survivors, each
+projection entropy is bounded above by the original log projection
+size and below by the surviving log table size minus the log of the
+original maximum fiber. Thus \emph{all} normalized coordinates
+converge to $h$ as we let $m$ grow and then decrease $\epsilon$.
+Use the projections of this table as inputs. Every surviving output
+appears. A fixed good instance at scale $N_0$ can be raised to the
+$\floor{\log_{N_0} N}$-fold Cartesian power under the scale-$N$ caps,
+giving the limit for all large $N$.
+
+Finally, for a finite law the contraction is the average of the
+entropy profiles of the conditional laws. Convexity and passage to
+the limit prove the last assertion. Conditioning preserves FDs by
+diminishing returns.
+\end{proof}
+
+\paragraph{Repeated relation symbols.}
+Under schema FDs, chase forced equalities first~\cite[Section 7]{gt}.
+Take atoms $R(z,x)$, $R(z,y)$ and $S(x,b)$. If the first column
+of $R$ is a key, $x=y$ and the projection to $x,y,b$ has at most
+$N$ tuples under input caps $N$. Treating occurrences separately allows
+$x$ constant, $y=z$ and $b$ independent, giving exponent two.
+Both information bounds would then overestimate. Recheck the
+hypotheses on the normalized query. We state finite constants for the distinct-relation model.

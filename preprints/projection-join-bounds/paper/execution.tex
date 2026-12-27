@@ -1,0 +1,270 @@
+\section{Optimal evaluation as budgets vary}\label{sec:plan}
+In $Q_5$ a guard can already be as large as the Shannon size
+bound. To make the separation relevant to total time we want the
+true worst-case output to dominate the input \emph{and} we want
+an algorithm that attains it. The extra visible attributes in
+Table~\ref{tab:queries} serve these two purposes.
+
+\begin{theorem}\label{thm:execution}
+Let $Q_8$ have the eleven atoms of Table~\ref{tab:queries}, the FDs
+of~\eqref{eq:rules}, and output $ABCXYP$. Throughout $0\le\delta\le1$,
+its Shannon exponent and both degree-aware free-connex widths
+of PANDA, normalized by $\log_2 N$, equal nine. The true exponent satisfies
+\begin{equation}\label{eq:eightgap}
+ \delta^2/121\ \le\ 9-\alpha_8(\delta)
+       \ \le\ 5\delta^{3/2},
+\end{equation}
+where the upper bound on the deficit is asserted for
+$0\le\delta\le1/64$. The lower bound holds on the full interval.
+A single deterministic algorithm evaluates this query in time
+$\wtO(W_{Q_8}(N,\BB))$ for each budget on this path, without
+knowing $\alpha_8$. At $\delta=1$ all inputs have the same cap.
+\end{theorem}
+
+\subsection{Transferring the loss to visible attributes}
+We use $Q_7$, the subquery obtained by dropping the two atoms
+involving $C$. Its output is $ABXYP$. All new sources are visible.
+To contract visible sources $L$, take their chain increments
+$r_i$ first and consider the remaining profile $h_L$. For each
+atom $E$,
+\begin{equation}\label{eq:contract}
+ \sum_{i\in E\cap L}r_i+h_L(E\setminus L)
+ \le h(E\cap L)+\cond{E\setminus L}{E\cap L}=h(E).
+\end{equation}
+This follows from diminishing returns. Restoring the source
+increments as independent blocks preserves the output rank
+exactly. All FDs in this construction involve only the old core.
+
+\paragraph{Seven variables.}
+Let $s=h(A)$, $t=\cond{B}{A}$ and $F=h(ABXYP)$. In the profile
+conditioned on $AB$, reuse the symbols of~\eqref{eq:slacks}. Then
+$D=F-s-t$ and
+\begin{equation}\label{eq:pad}
+\begin{aligned}
+ D&\le5,& a&\le5-s-t,& c&\le5-s,\\
+ b&\le 10-2t,& d&\le6-\delta-t .
+\end{aligned}
+\end{equation}
+The guard on $HKXY$ determines $P$, giving the first bound.
+Define $B_0=5-D$, $E_0=10-s-F$ and $Z_0=15+s-t-2F$.
+By~\eqref{eq:pad}, $E_0\ge e\ge0$ and $Z_0\ge z\ge0$.
+The identity
+\begin{equation}\label{eq:wslack}
+ 5(8-F)= B_0+2E_0+Z_0
+\end{equation}
+proves $F\le8$. Equality on the Shannon side follows by adding
+independent $A,B$ of weights $2,1$ to~\eqref{eq:rank}.
+
+Write $\gamma=8-F$. We have $D-d\ge\delta-2\gamma+E_0$.
+For an almost-entropic profile, combining~\eqref{eq:copy} and
+\eqref{eq:wslack} gives
+\begin{align*}
+ m\delta
+ &\le 5+2m\gamma+\tbinom m2(2E_0+Z_0)\\
+ &\le 5+\big(2m+5\tbinom m2\big)\gamma .
+\end{align*}
+For $\delta>0$ take $m=\ceil{10/\delta}\le11/\delta$.
+The multiplier of $\gamma$ is at most $5m^2/2$. Thus
+$\alpha_7(\delta)\le8-2\delta^2/121$.
+
+\paragraph{Eight variables.}
+Put $u=\cond{C}{AB}$, $F'=h(ABCXYP)$ and now condition the
+core on $ABC$. Restoring $A,B$ alone as in~\eqref{eq:contract}
+gives a feasible $Q_7$ profile of output rank $F'-u$.
+This operation preserves each of the four cones, using quotient
+spaces for linear ranks and deletion of blocks meeting the
+conditioning set for coverage. The two new caps give
+\[
+ s+u+\cond{P}{ABC}\le5,\qquad
+ t+u+\cond{XY}{ABC}\le5 .
+\]
+Since $\cond{XYP}{ABC}\le\cond{P}{ABC}+\cond{XY}{ABC}$,
+we get $F'+u\le10$. Thus $2F'\le10+8$ for Shannon, and
+$2F'\le10+\alpha_7(\delta)$ for entropy. The rank table extended by
+source weights $(2,1,1)$ attains nine. Extending~\eqref{eq:mixture}
+by the very same weights is feasible, because $h(P)\le2$
+and $h(XY)\le3$ before extension. It proves the other side
+of~\eqref{eq:eightgap}, with $L_2+L_5$ used at zero. Thus the
+finite-LP obstruction of Theorem~\ref{thm:flat} also holds for $Q_8$.
+
+At $\delta=1$ we can use~\eqref{eq:two} on the contracted core.
+Substitution of~\eqref{eq:pad} yields
+\[
+ 19F+s+3t\le155,\qquad 28F+5s+4t\le235 .
+\]
+Take these with weights one and two and add
+$11(F-s-t)\le55$. This gives $86F\le680$, and then
+$F'\le385/43$. In units of the common table limit $N^5$, the
+resulting upper bounds on the $Q_7,Q_8$ exponents are $68/43$
+and $77/43$ respectively.
+
+\paragraph{Transferring the copy threshold.}
+Share $ABCXY$ and take $m\ge2$ triples $HKP$ with matching
+marginals and conditional independence over the shared set.
+If $F'=9$, the bounds on $F'-u$ and $F'+u$ force $u=1$ and
+$F'-u=8$. Equality in~\eqref{eq:wslack} forces $s=2,t=1$.
+Contracting $ABC$ gives a $Q_5$ extension at rate five. In
+particular $h_{ABC}(U\mid XY)=h(U\mid ABCXY)$ for every union
+$U$ of copied triples, so independence is preserved. This forces
+$\delta\le1/(m+1)$.
+Conversely the extension in Theorem~\ref{thm:plateau} has
+$h(P)=2$ and $h(XY)=3$ on each marginal. Adjoining independent
+shared $A,B,C$ of weights $2,1,1$ preserves the conditional
+independence equality and attains nine. Thus the threshold for $Q_8$ agrees
+with that for $Q_5$.
+
+\subsection{What the original width bound gives}
+We use the same normalization for ranks and widths throughout.
+In a tree decomposition each atom is contained in a bag and
+the occurrences of each attribute form a connected subtree.
+A free-connex decomposition has a connected subtree whose bags
+have union exactly the output. For each feasible polymatroid
+and decomposition measure the maximum bag rank. PANDA's
+degree-aware submodular width maximizes over profiles the minimum
+over free-connex decompositions. The fractional hypertree width
+reverses these two operations~\cite[Definition 6.1]{panda}.
+
+All six output attributes of $Q_8$ are pairwise adjacent in the
+primal graph. For instance $AP$ is covered by $CAP$ and $BP$
+by $BKP$. Subtrees of a tree satisfy the Helly property, so
+every decomposition contains a bag covering the entire output.
+Both widths are therefore at least nine. A matching free-connex
+decomposition is the path
+\[
+ ABCXYP\ \longleftrightarrow\ ABHXYP\
+          \longleftrightarrow\ BHKXYP .
+\]
+The first bag has rank at most nine. In the last bag $BHK$ is
+a key and the three pairs in it have rank at most five each,
+giving at most $15/2$ by fractional covering. For the middle
+bag put $l=h(ABH)$ and $v=\cond{XY}{ABH}$. The FD $HX\to P$
+bounds its rank by $l+v$. We have
+\begin{align*}
+ v&\le\min\{\cond{XY}{A},\cond{K}{B},\cond{K}{H}\}\\
+  &\le 5-\max\{h(A),h(B),h(H)\}.
+\end{align*}
+Here the first step uses $HK\to XY$, the second uses the atoms
+$AXY,BKX,HKXY$. Since $l\le5$, we get $l+v\le5+2l/3\le25/3$.
+This proves the width assertions of Theorem~\ref{thm:execution}.
+The comparison is with the original hypergraph and the supplied
+statistics. It gives no time lower bound for all implementations
+or rewritings of PANDA.
+
+\paragraph{A one-hidden-variable test.}
+For $O$ nonempty, let $z$ be the only hidden variable and $B$
+the union of all scopes containing $z$. Write $P(S)$ for
+the Shannon bound targeting $S$ under the same constraints.
+The node in the $z$-subtree nearest the output subtree contains
+$B$, by running intersection for each neighbor of $z$. The two
+bags $B,O$ suffice. Thus $\max\{P(O),w\}=\max\{P(O),P(B)\}$
+for either width $w$. By~\cite[Theorem 6.5]{panda} and~\eqref{eq:round},
+$N^{P(B)}=O(I(N)+N^{P(O)})$ suffices for optimality when charging
+input reading and explicit output. Here $I(N)$ is the largest
+\emph{legal} input size. An atom forced constant by an empty
+determinant contributes at most one row regardless of its budget.
+
+\subsection{A plan attaining the finite worst case}
+First consider an extension of a general projected query. We use
+the renumbering argument of Leapfrog Triejoin~\cite[Section 4]{lftj}
+after computing distinct old answers. We assume word-sized attribute
+identifiers and include writing the old answers in $T$. This ordering will ensure
+that repeated hidden witnesses are never charged as distinct
+answers.
+
+\begin{lemma}[Extending visible attributes]\label{lem:extension}
+Suppose a fixed query returns its distinct answers in time $T$.
+Add visible variables $Y$ and new atoms on $U_eY_e$ where
+$U_e\subseteq O$ and $Y_e\subseteq Y$ cover the new variables.
+Keep the old constraints. The additional FDs have guards among
+the new atoms, their heads are in $Y$, and their arcs on $Y$
+are acyclic. Let $s_0$ count new variables with no defining FD.
+Given the caps, write $W^+$ for the largest output of the extended
+query. There is a plan of time $\wtO(\|\mathrm{in}\|+T+W^+)$,
+with at most $s_0 W^+$ list probes in the sense of elements
+scanned from shortest lists.
+\end{lemma}
+\begin{proof}
+Order the $s_0$ new sources as $y_1,\ldots,y_{s_0}$.
+Precompute, for each new atom, sorted indexes on $U_e$ followed
+by its local subsequence of these sources, with duplicates
+removed. Also index FD guards by determinant. For each old answer
+$o$ check that each $U_e$ binding occurs. Grow the prefix of source
+values one variable at a time. At step $i$, among all new atoms
+containing $y_i$, scan the shortest list at the bound local prefix
+and test each value in the other lists. At a complete prefix use
+guard lookups in topological order to recover the remaining new
+attributes, then test all new atoms. No hidden attribute of the
+old query participates in these tests. Each output is found once.
+
+Fix a step $i$. In every new relation retain the old attributes
+and the local sources preceding $y_i$. If $y_i$ occurs, replace
+its distinct values per retained prefix by the initial segment
+of positive integers of the same length. Set all remaining
+attributes of $Y$ to constants, identical across relations, and
+deduplicate. Sizes do not increase. Every additional FD has a
+constant head, so its determinant may even omit some attributes of
+$U_e$. The old tables remain unchanged.
+
+Every reached pair of $o$ and a source prefix before step $i$
+occurs in all relevant projections. The intersection of its
+renumbered lists has the length of the original shortest list.
+Each position scanned now extends to an answer by using the
+global constants. Different triples of old answer, prefix and
+position give different outputs. Thus the cost at this level
+is at most $W^+$, with one modified instance for the entire level.
+Calls after the first level are paid for by successful probes at
+the preceding level. If $s_0=0$ the work after indexing is
+bounded by the cost of enumerating the old answers. This proves
+the claim, suppressing logarithms for sorted indexes.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:execution}]
+Put $M=N^5$. All caps are $M$ except the $BKP$ cap, which
+is at most $M^{6/5}$. We detail the evaluation of $Q_7$.
+Drive from the $HKXY$ guard, look up $P$ in $KXYP$ and check
+$HXP,HYP$. This yields a table of at most $M$ rows keyed by
+$HK$. For each distinct $bh$ from $ABH$ intersect the list of
+$k$ in $BKX$ at $b$ with the list in the driver at $h$. Let
+their lengths be $u_b,v_h$. Look up $x,y,p$ and test $BKX,BKY,BKP$.
+There are at most
+\[
+ \sum_{bh}\min(u_b,v_h)\le
+ \sqrt{|\pi_{BH}(ABH)|\sum_{bh}u_bv_h}\le M^{3/2}
+\]
+scans because each list family has total length at most $M$.
+For each $bh$, deduplicate survivors into a map $F_{bh}$ from
+$xy$ to $p$, well-defined by $HX\to P$. Each domain has size at
+most $\min(u_b,v_h)$. For each $abh$, intersect that domain with
+the $xy$-list at $a$ from $AXY$, of length $d_a$. Emit $abxyp$
+with the mapped value and deduplicate. A survivor has a witness
+$hk$ and each possible witness passed the tests. The scan count is
+\begin{align*}
+ \sum_{abh}\min(d_a,u_b,v_h)
+ &\le |ABH|^{2/3}\left(\sum_{abh}d_au_bv_h\right)^{1/3}\\
+ &\le M^{5/3}.
+\end{align*}
+Only the indexing cost depends on the possibly larger $BKP$ table.
+
+Apply Lemma~\ref{lem:extension} with the single new source $C$.
+For each $abxyp$ scan the shorter $C$-list at $ap$ or $bxy$
+and test membership in the other. To see that the worst case pays for the earlier operations
+too, let $m=\floor{M^{1/4}}$. For independent
+$h,v,w\in\mathbb Z_m$ put
+\[
+ H=h,\quad K=(v,w),\quad X=h+v,\quad Y=(X,w),\quad P=v .
+\]
+Let $A,B,C$ independently range over $m^2,m,m$ values.
+Every FD holds and each input projection has at most $m^4$ rows.
+The output distinguishes all $m^7$ choices. Thus $W_{Q_8}$ is
+$\Omega(M^{7/4})$ even at the smallest $BKP$ cap. This absorbs
+both $M^{5/3}$ and the input cost. Explicitly writing a worst-case
+output takes $\Omega(W_{Q_8})$ time.
+\end{proof}
+
+For every fixed $\delta>0$ this plan has a smaller worst-case
+exponent than nine, the width guarantee on the given query.
+The separation holds while the true worst-case output dominates
+the size of every input. For example, at equal caps $M$, the original width exponent
+is $9/5$ while the worst-case time exponent is at most $77/43$.
+The plan does not evaluate a numerical estimate of $W_{Q_8}$ and does not promise time proportional to the
+answer count on an individual instance.

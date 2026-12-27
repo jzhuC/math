@@ -1,0 +1,132 @@
+\subsection{Exactly when a copy LP detects the loss}\label{sec:plateau}
+The preceding obstruction applies to every finite LP with fixed
+matrix and objective and affine right-hand sides. For one family of estimators
+we can locate the entire interval of failure.
+
+Let $P_m(\delta)$ maximize $D$ in a Shannon extension with common
+$S=XY$ and $m$ triples $T_i=H_iK_iP_i$, counting the original
+triple as one. Require identical
+marginal profiles on $ST_i$, each satisfying the $Q_5$ constraints,
+and impose the single equality
+\[
+ \cond{T_1\cdots T_m}{S}=\sum_i\cond{T_i}{S}.
+\]
+By the chain rule this gives conditional independence for disjoint
+subfamilies, also after conditioning on parts of the other triples.
+Indeed all the conditional subadditivity slacks in any chain order
+vanish. Finite laws admit such extensions by sampling, so
+$\Sh=P_1\ge P_2\ge\cdots\ge\Ent$. The LP maxima exist since
+each triple and $S$ have bounded rank.
+
+\begin{theorem}[Copy threshold]\label{thm:plateau}
+For every $m\ge2$ and $\delta\in[0,1]$,
+\[
+ P_m(\delta)=5\quad\Longleftrightarrow\quad
+             \delta\le 1/(m+1).
+\]
+For $0<\delta\le1$ the first improvement uses exactly
+$\max\{2,\floor{1/\delta}\}$ triples.
+\end{theorem}
+\begin{proof}
+Suppose an extension attains five. Saturation in~\eqref{eq:slacks}
+forces $a=2,c=k=3$ and $e=g=j=0$. Thus
+$\cond{S}{K_i}=2$, $\mi{X}{Y}{K_i}=0$, and $I(H_i;K_i)=0$.
+Set $d_0=5-d\ge\delta$. The proof of Theorem~\ref{thm:copy}
+after sampling uses only the extension equalities, FDs and Shannon
+inequalities. In particular it gives
+\[
+ I(S;U_1\cdots U_m)\ge m d_0,\qquad
+ \cond{P_1}{H_1K_2}=0,\qquad U_i=H_iP_i.
+\]
+We show that at least $2+d_0$ units of the rank of $S$ remain
+even after observing all these $U_i$.
+
+Use $\cond{P_1}{H_1K_2}=0$ for the first step below and
+conditional independence of $K_2,P_1$ given $S$ for the second:
+\begin{align*}
+ \mi{H_1}{K_1}{K_2}
+ &\ge\mi{P_1}{K_1}{K_2}\\
+ &\ge\cond{P_1}{S}-\cond{P_1}{K_1}=d_0.
+\end{align*}
+Swapping $K_1,K_2$ on the left adds $I(H_1;K_2)-I(H_1;K_1)
+\ge0$. Hence $\mi{S}{K_2}{K_1}\ge d_0$ by the extension
+independence, and $\cond{S}{K_1K_2}\le2-d_0$.
+Expanding $\mi{K_1}{K_2}{X}\ge\mi{K_1}{K_2}{S}=0$ gives
+\[
+ \cond{Y}{X}+\cond{Y}{XK_1K_2}\ge2\cond{Y}{XK_1}.
+\]
+Add the exchanged inequality with $X,Y$ swapped.
+The two right sides sum to four by independence given $K_1$.
+The two terms conditioned on both $K$'s sum to at most
+$\cond{S}{K_1K_2}$. Consequently
+$\cond{Y}{X}+\cond{X}{Y}\ge 2+d_0$.
+The collection of $H_i$ is independent of $S$, by conditional
+independence and $I(H_i;S)=0$. Given either $X$ or $Y$, this
+collection recovers all $P_i$. Therefore, writing $U=U_1\cdots U_m$,
+\[
+ \cond{S}{U}\ge\cond{Y}{XU}+\cond{X}{YU}
+       =\cond{Y}{X}+\cond{X}{Y}.
+\]
+Combining the two parts of $h(S)=3$ gives $(m+1)d_0\le1$.
+
+\paragraph{An extension at equality.}
+Put $C=m+3$. For a subset $E$ of the enlarged ground set,
+let $q$ count the triples it meets, and let $v,w,z'$ count the
+indices for which $K_i$, $H_iP_i$, $K_iP_i$, respectively, are
+contained in $E$. Define
+\[
+ r(E)=C+2q-F(E).
+\]
+Use $F=0$ if $E$ contains $XY$ or any $H_iK_i$. Otherwise use
+\[
+ F=\begin{cases}
+ (3-v-2z')_+/2 & E\text{ meets }XY,\\
+ C-w           & E\text{ misses }XY,\ v=0,\\
+ (3-v-z')_+    & E\text{ misses }XY,\ v>0 .
+ \end{cases}
+\]
+The rank is zero at the empty set. In any one marginal the
+five costs in Table~\ref{tab:queries} are
+$(2,C+1,C+1,C,C+1)$, the four FDs hold and the joint and
+output ranks are $C+2$. Given $S$, each touched triple adds
+two, so the independence equality holds.
+
+Here are full finite instructions for checking polymatroidality,
+including the reduction for unbounded $m$. An increment or a
+two-variable second difference distinguishes at most two triples.
+Take those as the first two, including arbitrary other triples
+as needed to reach two. For the fixed outside part of $E$, subtract
+the common constant $2q_{\rm out}+w_{\rm out}$. The local formula
+is unchanged with $q,w$ local and $C$ replaced by
+$\gamma=C-w_{\rm out}\ge5$. Add the outside $v,z'$ to their
+local counts. Capping each outside count at three leaves $F$
+unchanged. If an outside triple has both $H_i,K_i$, simply
+use zero correction throughout. This gives ten states
+$0\le z'_{\rm out}\le v_{\rm out}\le3$ and one extra state.
+All local ranks are affine in $\gamma$.
+
+For each state compute $f=2r$ on the 256 subsets of the eight
+local attributes, for $\gamma=5,6$. For each subset $E$ and each
+unused bit $x$ form $d_x(E)=f(Ex)-f(E)$. Check the following
+minima over all states and subsets, with $x,y$ unused and distinct.
+\[
+\begin{array}{lrrr}
+\text{slack}&\text{count}&\min\text{ at }5&\min(6\text{ minus }5)\\
+ d_x(E)&11{,}264&0&0\\
+ d_x(E)-d_x(Ey),\ x<y&19{,}712&0&0
+\end{array}
+\]
+Nonnegative intercepts at five and nonnegative slopes suffice
+for all $\gamma\ge5$. The integer loop is in \code{hierarchy.py}.
+
+Finally let $x=1/(m+1)$. Use $xr+(1-x)\widetilde L_2$,
+where $\widetilde L_2$ is the genuine conditional-copy extension
+of the linear component $L_2$. Its mixture has costs
+$(2,4,4,3,5-x)$, joint rank five on each marginal, and output
+rank five. It therefore works for all $\delta\le x$.
+\end{proof}
+
+For example at $\delta=1/4$, three triples still give five
+and four improve strictly. This is a statement about the specified
+LP. It places no restriction on the number of auxiliaries needed
+by other proofs.

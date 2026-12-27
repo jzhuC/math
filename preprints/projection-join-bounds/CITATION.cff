@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Projection and Join Size Bounds under Acyclic Dependencies"
+type: software
+message: "If you use this repository, please cite the paper and the release tag."
+authors:
+  - family-names: "Chen"
+    given-names: "Jiazhu"
+    affiliation: "East China Normal University"
+    orcid: "https://orcid.org/0009-0003-2829-141X"
+repository-code: "https://github.com/jzhuC/projection-join-bounds"
+version: "v0.1.1-review"
+date-released: 2026-12-26
+abstract: >-
+  A reproducible research release for projection and join-size bounds under
+  acyclic dependencies, including exact certificates, controlled experiments,
+  and the accompanying manuscript.
+

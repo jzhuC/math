@@ -1,0 +1,168 @@
+\section{Tests and reproducibility}\label{sec:tests}
+We separate three questions. Can the compact formulation recover
+the full LP? Does a stronger statistic explain an apparent gain?
+Does the execution plan return the right distinct answers? The
+experiments test the implementations. Asymptotic guarantees
+come from the proofs.
+
+\subsection{Controlled comparison at fixed statistics}
+The test design was fixed before running the 60 cases.
+For $k=3,\ldots,7$, use the schema of Proposition~\ref{prop:scalar}
+with either parity and a path control omitting $zx_1$. For
+each shape and $q\in\{2,4\}$ project the following three witness
+tables onto the atoms.
+
+\paragraph{Data generation.}
+In the first configuration take $z,x_1,\ldots,x_{k-1}$ independently
+over $\mathbb Z_q$ and let $x_k=z+x_2+\cdots+x_{k-1}$. On odd
+paths instead let the odd positions vary independently over $q^2$
+values, keep the even positions constant and set $z=x_k$.
+In the second configuration take $z$ and all earlier even positions
+independently over $q^2$ values, keep earlier odd positions constant,
+and set $x_k$ to a constant for odd $k$, or to $z$ for even $k$.
+The third takes a disjoint union of the first two, tagging every
+attribute by its configuration. We check the FD in Python and count full rows and distinct
+answers in SQLite. Each method receives the FD and the same base-two
+log cardinalities, rounded up to whole bits.
+We do not infer additional FDs from sample values.
+
+\begin{table}
+\caption{Number of strict improvements over recursive projection,
+FD closure and fractional covers. Each configuration is included.
+The last column counts ties with this baseline.}
+\label{tab:cases}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Family & Cases & Strict & Ties\\\midrule
+Odd cycle, first & 6 & 0 & 6\\
+Odd cycle, second & 6 & 6 & 0\\
+Odd cycle, union & 6 & 5 & 1\\
+Even cycle & 12 & 0 & 12\\
+Path & 30 & 0 & 30\\\midrule
+Total & 60 & 11 & 49\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+For every case the compact and full Shannon LP optima agreed
+exactly under rational primal and dual checks. The improvements
+in Table~\ref{tab:cases} ranged from $0.5$ to $2$ bits. On paths
+and even cycles a matching cover of the visible path, adding an
+edge for the last vertex if needed, sufficed. The packing equaled
+the actual answer count in 28 cases. At $k=3,q=4$ the second
+cycle has 256 full rows but only 16 answers. The scalar and packing
+bounds are 256 and 64. Even a tight worst-case estimator can have
+substantial slack on a particular database.
+
+\paragraph{A stronger, family-specific comparator.}
+After inspecting the design we derived a conditional counting
+argument that also matches the packing in all 60 cases. For an
+odd cycle let $R$ be the join on the internal path
+$x_1,\ldots,x_{2m}$. At each $r\in R$, the number of possible
+$x_k$ is at most the smaller of the two end-list lengths
+$d_z(r_1),d_k(r_{2m})$, since each $z$ can determine only
+one $x_k$ at this prefix. By Cauchy--Schwarz,
+\[
+ |Q|^2\le |R|\sum_{r\in R}d_z(r_1)d_k(r_{2m})
+       \le (2^c)^m (2^c)^{m+1}.
+\]
+The first factor uses the disjoint path edges starting at odd
+positions. For the second keep only $zx_1$ and the edges starting
+at even positions. They partition all attributes. Thus the
+separation is against the specified scalar rules. The packing
+automates a bound one can also derive by a bespoke proof.
+
+\paragraph{Estimator cost.}
+We ran SciPy 1.15.3 with the HiGHS dual simplex solver and one
+thread on a shared Xeon Platinum 8475B. After one warm-up pass,
+we alternated method order across five timed passes. Each median
+in Table~\ref{tab:time} pools 12 cases and five passes. We rebuilt
+the LP from scratch. Timings exclude statistic collection, SQLite
+and serialization. At $k=7$ there are 255 nonempty Shannon
+coordinates versus seven columns in the packing. The full LP
+can be optimized further, for example by identifying FD-equivalent
+coordinates. We compare these two implementations only.
+
+\begin{table}
+\caption{Median milliseconds at $k$ visible variables. Checking
+includes rational reconstruction by the solver driver.}
+\label{tab:time}
+\centering
+\begin{tabular}{crrrr}
+\toprule
+&\multicolumn{2}{c}{Build and solve}&\multicolumn{2}{c}{Check}\\
+$k$&Full&Packing&Full&Packing\\\midrule
+3&1.71&1.45&0.78&0.15\\
+4&2.33&1.47&2.12&0.18\\
+5&4.33&1.53&6.21&0.23\\
+6&13.72&1.57&16.98&0.26\\
+7&74.02&1.61&44.99&0.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A control on real projection statistics}
+We used the flight and weather records of
+\code{nycflights13}~\cite{flights}. We materialized three sets on
+$AZX$, $AZY$ and $AZP$, joined them on origin $A$ and hour $Z$,
+and returned $AXYP$. Here $X$ denotes carrier. The
+four choices of $(Y,P)$ were temperature and humidity, destination
+and temperature, destination and visibility, or destination and
+a combined temperature--humidity value. A carrier and destination
+need only co-occur at an airport and hour. We drop missing
+observations per projection. The weather table has 26,115 distinct
+$AZ$ keys. Thus $AZ\to P$ holds throughout, and $AZ\to Y$
+holds in the first template.
+
+We ran all four templates for each month and the full year,
+yielding 52 cases in total.
+We used all within-table projection sizes, FDs and maximum and
+$\ell_2$ degrees for singleton conditions. We then added $AZ$ degrees.
+The norm constraint for $Y$ given $U$ is
+$h(U)/p+\cond{Y}{U}\le\log_2\|d_{Y\mid U}\|_p$~\cite{lpbound,norms}.
+Restricting the singletons to $A$ and $Z$ alongside $AZ$
+preserved the joint LP value in all 52 cases. The first three
+templates showed no further gain from joint degrees. We added
+the fourth template as an exploratory check. There the monthly
+median ratio of bound to answer count fell from 1.743 to 1.206.
+
+To identify the source of this improvement we tested a direct
+formula using the same moments. For $U=A$ or $AZ$, let $d_i(u)$
+be the number of values of attribute $i$ at $u$. For every
+permutation $(i,j,l)$ of $(X,Y,P)$ we have
+\[
+ |Q|\le\sum_u d_i(u)d_j(u)d_l(u)
+       \le\|d_i\|_\infty\|d_j\|_2\|d_l\|_2 .
+\]
+For $A$ the products bound the number of outputs per origin.
+For $AZ$ they count full witnesses. When both weather FDs hold
+we also bound the output by the carrier table size. The minimum
+of these bounds matched the joint LP on \emph{all 52} rational
+log objectives, with identical upward rounding to $1/256$ bit per
+statistic. In particular the fourth template is explained by the
+two-list inequality of~\cite[Eq.~(14)]{lpbound} applied at $AZ$.
+This example supports collecting those moments. It does not
+establish a gain over a direct formula or a faster query plan.
+
+\subsection{Execution and numerical checks}
+On 200 seeded random $Q_8$ databases we compared the intersection
+plan with a full natural join followed by projection. Answer sets
+agreed in all cases. There were 5,450 answers in total and 9,394
+last-stage list elements scanned. On each renumbered instance
+the scan count became the exact output count. A separate disjoint
+case made 81 scans with zero answers. On a second family let $A,K$ vary independently over $M$ values
+and set every other attribute to a constant, projecting this product
+onto the atoms. Full materialization produces $M^2$ rows. The plan
+examines $M$ matching keys once at the sole $bh$, deduplicates
+them into one map entry, and scans one pair and one final list
+element per answer. The prototype uses sets and dictionaries. The deterministic bound uses sorted indexes.
+
+The artifact includes a solver-free checker for the LP certificates,
+the four-variable reductions, the affine checks in
+Section~\ref{sec:plateau} and the arithmetic of both budget paths.
+A Lean proof covers the integer polymatroid construction behind
+Theorem~\ref{thm:packing}, sufficient after clearing denominators
+for rational LP data. The probability, limiting and algorithmic
+arguments are mathematical proofs in the text.

@@ -1,0 +1,56 @@
+\subsection{Exact values for two and three triples}\label{sec:cert}
+The threshold locates the first strict improvement. How large
+is it for small LPs? For two and three triples the following
+inequalities hold, respectively:
+\begin{equation}\label{eq:two}
+\begin{aligned}
+ 19D&\le11a+4b+9c+3d,\\
+ 28D&\le18a+5b+15c+4d .
+\end{aligned}
+\end{equation}
+Table~\ref{tab:terms} proves these upper bounds. The artifact
+gives matching rational LP solutions at $\delta=1$, of values
+$93/19$ and $137/28$. Interpolate each with the extension of
+Theorem~\ref{thm:plateau} at $1/(m+1)$. The active affine upper
+bound in~\eqref{eq:two} is tight at both endpoints and the
+interpolation is feasible since the caps depend affinely on $\delta$.
+Thus on $[0,1]$,
+\[
+ P_2=\min\{5,(96-3\delta)/19\},\quad
+ P_3=\min\{5,(141-4\delta)/28\}.
+\]
+In particular $24/5<\alpha_5(1)\le137/28$. Attainment in the
+relaxation need not give an attaining probability law.
+
+\begin{table}
+\caption{Nonnegative terms in the two certificates~\eqref{eq:two}.
+Use copies $(H,K,P),(h,k,p),(u,v,q)$, omitting the last for
+the first column. Lowercase letters within terms are attributes.
+Write $[A,B\mid C]$ for conditional mutual information,
+$[A,B]$ for mutual information and $(A\mid C)$ for conditional
+entropy. Each entry is averaged over exchange of $X,Y$ and
+permutation of the copies in its column.}
+\label{tab:terms}
+\centering
+\begin{tabular}{ll}
+\toprule
+$11a+4b+9c+3d-19D$ & $18a+5b+15c+4d-28D$\\\midrule
+\input copy-terms.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+To verify the table, sum a column. On expanding into ranks, close
+each set by~\eqref{eq:rules} within each copy, identifying coordinates
+equivalent under averaging. For any subtuples $V_i$ of the triples
+replace
+\[
+ h(SV_1\cdots V_m)=\sum_i h(SV_i)-(m-1)h(S)
+\]
+by conditional independence. The remaining coefficients are
+exactly those in the column heading. Averaging is legitimate
+since the target expressions are invariant. The arithmetic
+checker expands every term using integer masks and rational
+weights. For example, the second column has two half-integral
+coefficients, so multiplication by two suffices to clear all
+denominators on symmetrized coordinates.

@@ -1,0 +1,72 @@
+% Official PVLDB vol. 20 class and style.
+\documentclass[sigconf, nonacm]{acmart}
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{}
+
+\newcommand{\Sh}{\mathsf{Sh}}
+\newcommand{\Ent}{\mathsf{Ent}}
+\newcommand{\Lin}{\mathsf{Lin}}
+\newcommand{\Cov}{\mathsf{Cov}}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\BB}{\boldsymbol b}
+\newcommand{\edges}{\mathcal E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\wtO}{\widetilde{O}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cond}[2]{h(#1\mid #2)}
+\newcommand{\mi}[3]{I(#1;#2\mid #3)}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eqn}[1]{\eqref{#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\title{Projection and Join Size Bounds under Acyclic Dependencies}
+\author{Jiazhu Chen}
+\affiliation{\institution{East China Normal University, Shanghai, China}\city{}\country{}}
+\begin{abstract}
+How many attributes can a join project away before the Shannon
+size bound becomes loose? Given relation sizes and acyclic functional
+dependencies, we prove tightness for one hidden attribute, and more
+generally for at most one hidden attribute per determinant.
+A fractional packing with at most one column per output attribute
+computes the bound. Two hidden attributes suffice for a gap. We vary
+one table limit in a fixed five-attribute query. The Shannon exponent
+stays constant while the true exponent drops with zero initial slope.
+Every upper bound computed by a finite LP with fixed matrix and
+objective and affine right-hand sides therefore misses the gap on
+some interval. Using conditional copies and random grids, we bound
+the loss and identify the exact number of triples a repeated-copy
+relaxation needs to detect it. On a connected eight-attribute
+extension, these phenomena coexist with a worst-case optimal
+algorithm based on list intersections. Its time exponent is strictly
+below the degree-aware submodular width on the original query
+throughout the interval of separation.
+\end{abstract}
+\maketitle
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\vldbtopmatter
+%%% VLDB block end %%%
+
+\input{intro}
+\input{model}
+\input{packing}
+\input{gap}
+\input{curve}
+\input{linear}
+\input{plateau}
+\input{endpoints}
+\input{execution}
+\input{width}
+\input{experiments}
+\input{closing}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+\end{document}
